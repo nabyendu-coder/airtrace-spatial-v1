@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="AIRTRACE Haldia is a civic decision-support atlas helping plan where to place new air-quality sensors in Haldia, West Bengal.">
+  <meta name="theme-color" content="#faf7f2">
+  <title>AIRTRACE | Haldia — Where Should Haldia Listen Next?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+  <!-- Persistent Editorial Top Navigation -->
+  <header class="site-header" id="site-header">
+    <a href="#/" class="brand" data-route="cover" aria-label="AIRTRACE Home">
+      <span class="brand-mark" aria-hidden="true">
+        <span class="brand-ring outer"></span>
+        <span class="brand-ring inner"></span>
+        <span class="brand-dot"></span>
+      </span>
+      <span class="brand-text">
+        <strong class="brand-name">AIRTRACE</strong>
+        <span class="brand-sub" data-i18n="nav.subtitle">Haldia sensor planner</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a href="#/" class="nav-link active" data-route="cover" data-i18n="nav.cover">Home</a>
+      <a href="#/story" class="nav-link" data-route="story" data-i18n="nav.story">The story</a>
+      <a href="#/places" class="nav-link" data-route="places" data-i18n="nav.places">Places</a>
+      <a href="#/planner" class="nav-link" data-route="planner" data-i18n="nav.planner">Map planner</a>
+      <a href="#/about" class="nav-link" data-route="about" data-i18n="nav.about">Credits</a>
+    </nav>
+
+    <div class="header-utils">
+      <span id="wind-badge" class="wind-badge" role="status" aria-live="polite" title="Loading current wind conditions">
+        <span class="wind-dot" aria-hidden="true"></span>
+        <svg class="wind-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+          <path d="M12 19V5M12 5L6.5 10.5M12 5L17.5 10.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="wind-label">…</span>
+      </span>
+      <button type="button" id="lang-toggle" class="util-btn lang-btn" aria-label="Switch language to Bengali">বাংলা</button>
+      <button type="button" id="theme-toggle" class="util-btn icon-btn" aria-label="Switch to dark mode" title="Dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+      </button>
+      <button type="button" id="mobile-menu-btn" class="util-btn icon-btn mobile-only" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-nav" class="mobile-nav" hidden>
+    <a href="#/" class="mobile-nav-link" data-route="cover" data-i18n="nav.cover">Home</a>
+    <a href="#/story" class="mobile-nav-link" data-route="story" data-i18n="nav.story">The story</a>
+    <a href="#/places" class="mobile-nav-link" data-route="places" data-i18n="nav.places">Places</a>
+    <a href="#/planner" class="mobile-nav-link" data-route="planner" data-i18n="nav.planner">Map planner</a>
+    <a href="#/about" class="mobile-nav-link" data-route="about" data-i18n="nav.about">Credits</a>
+  </div>
+
+  <!-- VIEW 1: FRONT COVER -->
+  <section id="view-cover" class="view view-cover active" aria-label="AIRTRACE cover page">
+    <div class="cover-photo-layer" style="background-image: url('assets/hero-haldi-river.jpg')" role="img" aria-label="Sunset over the Haldi River in Haldia with distant industrial chimneys"></div>
+    <div class="cover-scrim"></div>
+
+    <div class="cover-inner">
+      <div class="cover-copy">
+        <p class="eyebrow-line" data-i18n="cover.kicker">Purba Medinipur · West Bengal</p>
+        <h1 class="cover-headline" data-i18n="cover.headline">Every town deserves to know what it breathes.</h1>
+        <p class="cover-subheadline" data-i18n="cover.subheadline">Where should Haldia listen next?</p>
+        <p class="cover-body" data-i18n="cover.body">Where the Hooghly and Haldi rivers meet, ships unload, furnaces glow, and children walk to school under the same sky. Today, only four stations listen to the air. AIRTRACE helps communities and planners decide where the next sensors matter most.</p>
+
+        <div class="cover-actions">
+          <a href="#/story" class="btn btn-primary" data-route="story">
+            <span data-i18n="cover.ctaStory">Read the story</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="#/planner" class="btn btn-ghost-light" data-route="planner" data-i18n="cover.ctaPlanner">Open satellite map</a>
+        </div>
+      </div>
+
+      <div class="cover-stats">
+        <div class="cover-stat">
+          <strong id="cover-stat-stations">4</strong>
+          <span data-i18n="cover.statStations">Active stations today</span>
+        </div>
+        <div class="cover-stat">
+          <strong id="cover-stat-zones">6</strong>
+          <span data-i18n="cover.statZones">Unmonitored communities</span>
+        </div>
+        <div class="cover-stat">
+          <strong id="cover-stat-covered">—</strong>
+          <span data-i18n="cover.statCovered">Candidate pop. within 2 km</span>
+        </div>
+      </div>
+
+      <p class="cover-foot" data-i18n="cover.scrollHint">Real Haldia photography · Live weather · Honest planning data</p>
+    </div>
+  </section>
+
+  <!-- VIEW 2: THE STORY -->
+  <section id="view-story" class="view view-page" aria-label="Introduction and story" hidden>
+    <div class="page-container">
+      <header class="page-hero">
+        <p class="eyebrow-line accent" data-i18n="story.eyebrow">The story behind AIRTRACE</p>
+        <h1 class="display-title" data-i18n="story.title">A working port town deserves a clearer picture of its own sky.</h1>
+        <p class="lead-text" data-i18n="story.intro">Haldia is not just dots on a map. It is morning shifts at the dock, packed hostels near Hatiberia, busy buses through Ranichak, and quiet evenings along the Haldi riverfront.</p>
+      </header>
+
+      <article class="story-chapter">
+        <div class="story-text">
+          <span class="chapter-tag" data-i18n="story.ch1Tag">01 · The place</span>
+          <h2 data-i18n="story.ch1Title">Two rivers, heavy industry, and everyday life side by side.</h2>
+          <p data-i18n="story.ch1Body">Built around India’s major river port, Haldia brings together container berths, petrochemical units, thermal corridors, residential colonies, markets, and campuses within a tight few kilometres. The wind shifts constantly off the water — carrying air differently across each pocket of town.</p>
+        </div>
+        <figure class="story-figure">
+          <img src="assets/story-industry.jpg" alt="Haldia Petrochemicals industrial belt" loading="lazy">
+          <figcaption data-i18n="story.ch1Caption">Haldia Petrochemicals and the working industrial belt — photo by খাঁ শুভেন্দু (CC BY-SA 4.0).</figcaption>
+        </figure>
+      </article>
+
+      <article class="story-chapter reverse">
+        <div class="story-text">
+          <span class="chapter-tag" data-i18n="story.ch2Tag">02 · The quiet gap</span>
+          <h2 data-i18n="story.ch2Title">Four stations cannot speak for an entire town.</h2>
+          <p id="story-gap-copy"></p>
+          <div class="inline-metrics">
+            <div class="metric-box">
+              <strong id="story-covered-pct">—</strong>
+              <span data-i18n="story.ch2StatLabel1">Within 2 km today</span>
+            </div>
+            <div class="metric-box warning">
+              <strong id="story-uncovered-pct">—</strong>
+              <span data-i18n="story.ch2StatLabel2">Outside 2 km reach</span>
+            </div>
+            <div class="metric-box">
+              <strong id="story-total-pop">—</strong>
+              <span data-i18n="story.ch2StatLabel3">Approximate residents in 6 zones</span>
+            </div>
+          </div>
+        </div>
+        <figure class="story-figure">
+          <img src="assets/story-dock.jpg" alt="Container terminal at Haldia Dock Complex at twilight" loading="lazy">
+          <figcaption data-i18n="story.ch2Caption">Container Terminal at Haldia Dock Complex — Syama Prasad Mookerjee Port (GODL-India).</figcaption>
+        </figure>
+      </article>
+
+      <section class="story-factors">
+        <div class="section-head">
+          <span class="chapter-tag" data-i18n="story.ch3Tag">03 · How we listen first</span>
+          <h2 data-i18n="story.ch3Title">Four human questions guide every priority score.</h2>
+          <p data-i18n="story.ch3Body">There is no hidden black box. In the planner, you can move the sliders yourself to weigh what your community values most.</p>
+        </div>
+        <div class="factors-grid">
+          <div class="factor-card">
+            <span class="factor-num">01</span>
+            <h3 data-i18n="story.factor1Title">Coverage gap</h3>
+            <p data-i18n="story.factor1Body">How far is this neighbourhood from the nearest working monitor? Bigger gaps deserve earlier attention.</p>
+          </div>
+          <div class="factor-card">
+            <span class="factor-num">02</span>
+            <h3 data-i18n="story.factor2Title">People living nearby</h3>
+            <p data-i18n="story.factor2Body">Approximate residential density — because placing a sensor where families actually live protects more people.</p>
+          </div>
+          <div class="factor-card">
+            <span class="factor-num">03</span>
+            <h3 data-i18n="story.factor3Title">Wind direction right now</h3>
+            <p data-i18n="story.factor3Body">Using live wind over Haldia, we see which areas sit directly downwind of the industrial core.</p>
+          </div>
+          <div class="factor-card">
+            <span class="factor-num">04</span>
+            <h3 data-i18n="story.factor4Title">Who is most vulnerable</h3>
+            <p data-i18n="story.factor4Body">Proximity to heavy industry alongside schools, student hostels, markets, and riverfront homes.</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="honesty-callout">
+        <span class="chapter-tag" data-i18n="story.ch4Tag">04 · Our honesty promise</span>
+        <h2 data-i18n="story.ch4Title">This is not a fake pollution map — and that is its strength.</h2>
+        <p data-i18n="story.ch4Body">AIRTRACE never invents AQI numbers or pretends to measure air quality where no sensor exists. Every score measures the value of gathering new real data there. Population counts are approximate proxies, not exposure claims. Transparency is how good civic tools earn trust.</p>
+        <div class="callout-actions">
+          <a href="#/places" class="btn btn-primary" data-route="places" data-i18n="story.ctaPlaces">Meet the 6 neighbourhoods</a>
+          <a href="#/planner" class="btn btn-secondary" data-route="planner" data-i18n="story.ctaPlanner">Jump to the live map</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- VIEW 3: NEIGHBOURHOOD GALLERY -->
+  <section id="view-places" class="view view-page" aria-label="Haldia neighbourhoods gallery" hidden>
+    <div class="page-container">
+      <header class="page-hero">
+        <p class="eyebrow-line accent" data-i18n="places.eyebrow">Neighbourhood atlas</p>
+        <h1 class="display-title" data-i18n="places.title">Six communities waiting to be heard.</h1>
+        <p class="lead-text" data-i18n="places.subtitle">Tap any neighbourhood to read its profile, see who lives there, check today’s wind angle, and fly straight onto it in the satellite map.</p>
+      </header>
+
+      <div id="places-grid" class="places-grid"></div>
+
+      <section class="stations-section">
+        <div class="section-head">
+          <h2 data-i18n="places.stationsTitle">The 4 active stations today</h2>
+          <p data-i18n="places.stationsSubtitle">Existing WBPCB monitoring anchors across Haldia that form the starting baseline.</p>
+        </div>
+        <div id="stations-grid" class="stations-grid"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- VIEW 4: INTERACTIVE SATELLITE PLANNER -->
+  <section id="view-planner" class="view view-planner" aria-label="Interactive Haldia sensor planner" hidden>
+    <div class="planner-grid">
+      <!-- Left Controls Panel -->
+      <aside class="planner-panel left-panel" aria-label="Coverage and prioritization controls">
+        <div class="planner-panel-head">
+          <h2 data-i18n="planner.coverageHeading">Coverage overview</h2>
+          <button id="reset-btn" class="text-reset-btn" type="button" data-i18n="planner.resetBtn">Reset simulation</button>
+        </div>
+
+        <div class="kpi-pair">
+          <div class="kpi-card kpi-coverage-card">
+            <div class="coverage-ring" id="coverage-ring" aria-hidden="true">
+              <div class="coverage-ring-inner">
+                <strong id="coverage-kpi">—</strong>
+              </div>
+            </div>
+            <div>
+              <span class="kpi-title" data-i18n="planner.popCovered">Population covered</span>
+              <span class="kpi-desc" data-i18n="planner.within2km">Within 2 km of a sensor</span>
+            </div>
+          </div>
+
+          <div class="kpi-card kpi-sensor-card">
+            <strong id="sensor-kpi">—</strong>
+            <span class="kpi-title" data-i18n="planner.activeSensors">Active + simulated sensors</span>
+          </div>
+        </div>
+
+        <!-- Before vs After comparison -->
+        <div class="before-after-box">
+          <div class="ba-head">
+            <span data-i18n="planner.beforeAfterTitle">Before vs. your plan</span>
+            <span id="ba-delta" class="ba-delta"></span>
+          </div>
+          <div class="ba-row">
+            <span data-i18n="planner.todayLabel">Today</span>
+            <div class="ba-track"><i id="ba-base-bar" class="ba-base"></i></div>
+            <b id="ba-base-val">—</b>
+          </div>
+          <div class="ba-row">
+            <span data-i18n="planner.planLabel">Your plan</span>
+            <div class="ba-track"><i id="ba-plan-bar" class="ba-plan"></i></div>
+            <b id="ba-plan-val">—</b>
+          </div>
+        </div>
+
+        <div id="plan-chips-wrap" class="plan-chips-wrap">
+          <div class="mini-label" data-i18n="planner.planChipsTitle">Your simulated plan</div>
+          <div id="plan-chips" class="plan-chips"></div>
+        </div>
+
+        <button type="button" id="recommend-btn" class="recommend-btn" data-i18n="planner.recommendBtn">Highlight best next spot</button>
+        <p class="panel-note" data-i18n="planner.popNote">Approximate population within 2 km planning radii, not actual exposure.</p>
+
+        <div class="panel-divider"></div>
+
+        <h2 class="sub-heading" data-i18n="planner.weightsHeading">What should decide priority?</h2>
+        <div class="weights-group">
+          <label class="weight-row" for="w-distance">
+            <span class="weight-head">
+              <span data-i18n="planner.wDistance">Coverage gap (distance)</span>
+              <output id="val-distance" for="w-distance">35</output>
+            </span>
+            <input id="w-distance" type="range" min="0" max="100" value="35">
+          </label>
+          <label class="weight-row" for="w-population">
+            <span class="weight-head">
+              <span data-i18n="planner.wPopulation">Population exposure</span>
+              <output id="val-population" for="w-population">25</output>
+            </span>
+            <input id="w-population" type="range" min="0" max="100" value="25">
+          </label>
+          <label class="weight-row" for="w-wind">
+            <span class="weight-head">
+              <span data-i18n="planner.wWind">Downwind alignment</span>
+              <output id="val-wind" for="w-wind">20</output>
+            </span>
+            <input id="w-wind" type="range" min="0" max="100" value="20">
+          </label>
+          <label class="weight-row" for="w-vulnerability">
+            <span class="weight-head">
+              <span data-i18n="planner.wVulnerability">Land use &amp; vulnerability</span>
+              <output id="val-vulnerability" for="w-vulnerability">20</output>
+            </span>
+            <input id="w-vulnerability" type="range" min="0" max="100" value="20">
+          </label>
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <h2 class="sub-heading" data-i18n="planner.rankedHeading">Blind spots, ranked</h2>
+        <p class="honesty-pill" data-i18n="planner.rankedNote">Scores guide where new data matters most — they are not pollution or AQI readings.</p>
+        <div id="priority-list" class="priority-list"></div>
+      </aside>
+
+      <!-- Center Map Stage -->
+      <div class="map-stage" aria-label="Interactive Haldia satellite map">
+        <!-- Smart Location Search Bar -->
+        <div class="map-search-wrap">
+          <form id="location-search-form" class="map-search" autocomplete="off">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M21 21l-4.3-4.3"/>
+            </svg>
+            <input id="location-search-input" type="search" data-i18n-placeholder="planner.searchPlaceholder" placeholder="Search any place in Haldia (e.g. Hatiberia, City Centre…)">
+            <button type="submit" class="search-submit" data-i18n="planner.searchBtn">Check</button>
+          </form>
+          <div id="search-suggestions" class="search-suggestions" hidden></div>
+          <div id="search-verdict" class="search-verdict" hidden></div>
+        </div>
+
+        <div id="map"></div>
+
+        <div class="map-legend" aria-label="Map legend">
+          <div class="legend-items">
+            <span><i class="ldot station"></i><em data-i18n="planner.legendStation">Existing WBPCB</em></span>
+            <span><i class="ldot high"></i><em data-i18n="planner.legendHigh">High priority (70+)</em></span>
+            <span><i class="ldot medium"></i><em data-i18n="planner.legendMedium">Moderate (45–69)</em></span>
+            <span><i class="ldot low"></i><em data-i18n="planner.legendLow">Lower (&lt;45)</em></span>
+            <span><i class="ldot virtual"></i><em data-i18n="planner.legendVirtual">Simulated sensor</em></span>
+            <span><i class="ldot search"></i><em data-i18n="planner.legendSearch">Searched spot</em></span>
+          </div>
+          <p data-i18n="planner.legendNote">Rings show 2 km planning radius, not measured air quality.</p>
+        </div>
+      </div>
+
+      <!-- Right Zone Inspector Panel -->
+      <aside id="inspector-panel" class="planner-panel inspector-panel" aria-label="Zone inspector">
+        <div id="inspector-empty" class="inspector-empty">
+          <span class="empty-pulse" aria-hidden="true"></span>
+          <h2 data-i18n="planner.inspectorEmptyTitle">Zone inspector</h2>
+          <p data-i18n="planner.inspectorEmptyBody">Pick a blind spot from the list, tap a marker on the satellite map, or search any place in Haldia.</p>
+        </div>
+        <div id="inspector-content" class="inspector-content" hidden></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- VIEW 5: CREDITS & TRANSPARENCY -->
+  <section id="view-about" class="view view-page" aria-label="Data sources and credits" hidden>
+    <div class="page-container">
+      <header class="page-hero">
+        <p class="eyebrow-line accent" data-i18n="about.eyebrow">Transparency &amp; credits</p>
+        <h1 class="display-title" data-i18n="about.title">Built with open maps, live wind, and real Haldia photography.</h1>
+        <p class="lead-text" data-i18n="about.subtitle">Every piece of data in AIRTRACE is open and verifiable — and we are upfront about what this tool can and cannot tell you.</p>
+      </header>
+
+      <div class="section-head">
+        <h2 data-i18n="about.sourcesTitle">Data &amp; mapping sources</h2>
+      </div>
+      <div class="sources-grid">
+        <div class="source-card">
+          <h3 data-i18n="about.source1Title">Esri World Imagery</h3>
+          <p data-i18n="about.source1Body">High-resolution satellite base map showing Haldia’s river confluence, docks, industry, and residential streets.</p>
+        </div>
+        <div class="source-card">
+          <h3 data-i18n="about.source2Title">OpenStreetMap &amp; Nominatim</h3>
+          <p data-i18n="about.source2Body">Street map tiles and free location lookup powering the Haldia search bar.</p>
+        </div>
+        <div class="source-card">
+          <h3 data-i18n="about.source3Title">Open-Meteo live wind</h3>
+          <p data-i18n="about.source3Body">Real-time 10 m wind speed and direction over Haldia (22.063° N, 88.105° E), with automatic offline fallback (14 km/h, 215° SW).</p>
+        </div>
+        <div class="source-card">
+          <h3 data-i18n="about.source4Title">WBPCB station anchors</h3>
+          <p data-i18n="about.source4Body">Existing continuous (CAAQMS) and manual monitoring stations across Haldia used as the baseline network.</p>
+        </div>
+      </div>
+
+      <aside class="honesty-callout compact">
+        <h2 data-i18n="about.limitsTitle">Honest limitations</h2>
+        <p data-i18n="about.limitsBody">AIRTRACE is a decision-support planner, not a real-time pollution meter. Priority scores reflect relative monitoring value based on spatial gaps, approximate population proxies, live wind alignment, and local sensitivity — never measured AQI or health exposure estimates.</p>
+      </aside>
+
+      <div class="section-head credits-head">
+        <h2 data-i18n="about.photosTitle">Photography credits</h2>
+        <p data-i18n="about.photosSubtitle">Every photograph is stored locally from open-licensed Wikimedia Commons contributors.</p>
+      </div>
+      <div id="photo-credits-list" class="credits-grid"></div>
+
+      <footer class="site-footer" data-i18n="about.footerLine">AIRTRACE · Haldia Air-Quality Sensor Coverage &amp; Decision-Support Platform</footer>
+    </div>
+  </section>
+
+  <!-- Neighbourhood Spotlight Modal -->
+  <div id="place-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="place-modal-title" hidden>
+    <div class="modal-card">
+      <button type="button" id="modal-close-btn" class="modal-close" aria-label="Close">×</button>
+      <div id="place-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Floating Help Desk / FAQ Chatbot -->
+  <button type="button" id="help-toggle" class="help-fab" aria-expanded="false" aria-controls="help-drawer">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+    <span data-i18n="help.toggleLabel">Ask AIRTRACE</span>
+  </button>
+
+  <aside id="help-drawer" class="help-drawer" aria-label="AIRTRACE Help Desk" hidden>
+    <div class="help-head">
+      <div>
+        <strong data-i18n="help.title">AIRTRACE Help Desk</strong>
+        <span data-i18n="help.subtitle">Friendly guide · ask anything or pick a question below</span>
+      </div>
+      <button type="button" id="help-close" class="help-close" aria-label="Close help desk">×</button>
+    </div>
+    <div id="help-messages" class="help-messages"></div>
+    <div id="help-chips" class="help-chips"></div>
+    <form id="help-form" class="help-form">
+      <input id="help-input" type="text" data-i18n-placeholder="help.placeholder" placeholder="Ask a question (e.g. wind, AQI, Bengali, Haldia…)">
+      <button type="submit" data-i18n="help.send">Ask</button>
+    </form>
+  </aside>
+
+  <!-- Toast feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data.js?v=6"></script>
+  <script src="i18n.js?v=6"></script>
+  <script src="app.js?v=6"></script>
+</body>
+</html>
