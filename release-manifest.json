@@ -1,7 +1,7 @@
 {
   "designation": "AIRTRACE Spatial v1.0 RC",
   "status": "source release candidate; GitHub Pages deployment not performed",
-  "baseCommit": "29de2b188955d2a695216f5f919f7001535d2ec5",
+  "baseCommit": "29ef36e21bd6604ad13df67d66fb76317796e893",
   "datasetVersion": "spatial-v1",
   "publicStaticFiles": [
     {

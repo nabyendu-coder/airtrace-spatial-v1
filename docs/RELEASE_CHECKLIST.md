@@ -29,7 +29,7 @@
 
 ## Public deployment
 
-The source release is published separately from GitHub Pages. No Pages deployment has been performed. To deploy, choose **Deploy from a branch**, the intended branch and `/(root)`. Then verify the public `/airtrace/#/planner` URL, assets, current spatial data, presentation, mobile rendering and browser console. To roll back, redeploy the previous known-good commit from Pages settings or revert the release commit; preserve the historical spatial-v1 artifacts and source hashes.
+GitHub Pages is enabled for the public repository `nabyendu-coder/airtrace-spatial-v1`, deploying `main` from `/(root)`. The public site is https://nabyendu-coder.github.io/airtrace-spatial-v1/ and the planner is https://nabyendu-coder.github.io/airtrace-spatial-v1/#/planner. The Pages build and deploy jobs succeeded for release commit `29ef36e21bd6604ad13df67d66fb76317796e893`; the public home page and planner route were opened and inspected. The planner displayed the spatial-v1 results and map coordinate grid. Map tiles and some contextual services remain network-dependent. To roll back, redeploy the previous known-good commit from Pages settings or revert the release commit; preserve the historical spatial-v1 artifacts and source hashes.
 
 ## Release boundary
 

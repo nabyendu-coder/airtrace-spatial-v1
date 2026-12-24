@@ -38,7 +38,7 @@ The six-point legacy prototype and its historical results remain separate from s
 
 Leaflet and its assets are bundled locally. Map tiles, remote geocoding, Google Fonts and Open-Meteo context require connectivity; known-place search, the coordinate grid and vector planning data remain usable after the static page loads. This is degraded-network behavior, not full offline support.
 
-`release-manifest.json` lists required public static files and generated spatial artifacts with SHA-256 checksums. Run the manifest builder after rebuilding browser artifacts, then run its checker. Source publication and GitHub Pages deployment are separate; this repository does not claim a Pages deployment. GitHub Pages instructions and rollback notes are in [release checklist](docs/RELEASE_CHECKLIST.md).
+`release-manifest.json` lists required public static files and generated spatial artifacts with SHA-256 checksums. Run the manifest builder after rebuilding browser artifacts, then run its checker. The public GitHub Pages site is [AIRTRACE Spatial v1](https://nabyendu-coder.github.io/airtrace-spatial-v1/); open the [planner](https://nabyendu-coder.github.io/airtrace-spatial-v1/#/planner) directly. It is published from `main` at the repository root. Deployment and scientific field validation are separate verification states. Rollback instructions are in the [release checklist](docs/RELEASE_CHECKLIST.md).
 
 ## Key documentation
 
