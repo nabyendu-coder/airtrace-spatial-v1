@@ -1,5 +1,5 @@
 const MAP_CENTER=[22.0630,88.1050], DEFAULT_ZOOM=13, INDUSTRIAL_CORE=[22.0480,88.1020];
-const EXISTING_STATIONS=[
+const LEGACY_STATIONS=[
 {id:'durgachak',name:'Priyambada Housing Estate / Supermarket',lat:22.0712,lng:88.1381,radius:2200,type:'Continuous (CAAQMS)'},
 {id:'dock',name:'WBIIDC Industrial Zone (Chiranjibpur / Dock Belt)',lat:22.045,lng:88.110,radius:2000,type:'Manual WBPCB'},
 {id:'bhawanipur',name:'Bhawanipur Industrial-Urban Edge',lat:22.083,lng:88.115,radius:1800,type:'Manual WBPCB'},
@@ -11,3 +11,10 @@ const CANDIDATE_ZONES=[
 {id:'balughata',name:'Balughata (Riverfront & Dock-Adjacent Housing)',lat:22.0315,lng:88.0935,populationDensityScore:6,industrialActivityScore:8,vulnerabilityScore:8,landUse:'Riverfront / dock edge',sensitiveLandmarks:['Dock-adjacent housing'],estimatedPopulation:11900},
 {id:'debhog',name:'Debhog / Manjushree Residential Pocket',lat:22.068,lng:88.118,populationDensityScore:7,industrialActivityScore:6,vulnerabilityScore:7,landUse:'Residential / commercial',sensitiveLandmarks:['Manjushree market','Schools'],estimatedPopulation:16700},
 {id:'joynagar',name:'Joynagar Suburban Residential Zone',lat:22.0865,lng:88.092,populationDensityScore:6,industrialActivityScore:3,vulnerabilityScore:8,landUse:'Suburban residential',sensitiveLandmarks:['Joynagar schools'],estimatedPopulation:12800}];
+
+// Preserve the original scenario values without asserting real-world verification.
+LEGACY_STATIONS.forEach(s => Object.assign(s, {dataset:'legacy', status:'unverified'}));
+CANDIDATE_ZONES.forEach(c => Object.assign(c, {dataset:'legacy', status:'candidate'}));
+const inventory=typeof module==='object' && module.exports?require('./station-inventory.js'):AirtraceInventory;
+const EXISTING_STATIONS=inventory.planningStations;
+if (typeof module === 'object' && module.exports) module.exports={EXISTING_STATIONS,LEGACY_STATIONS,CANDIDATE_ZONES};

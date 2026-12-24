@@ -1,0 +1,283 @@
+{
+  "designation": "AIRTRACE Spatial v1.0 RC",
+  "status": "source release candidate; GitHub Pages deployment not performed",
+  "baseCommit": "29de2b188955d2a695216f5f919f7001535d2ec5",
+  "datasetVersion": "spatial-v1",
+  "publicStaticFiles": [
+    {
+      "path": "index.html",
+      "sha256": "73bf648d28e2c442deced37f589c8aae91993a18bc41fca6dc5715d4010fe9e2"
+    },
+    {
+      "path": "style.css",
+      "sha256": "027dfa59f5305baccc7608eabae9b5293e21460fe7db738ac77bef5d67bc3df0"
+    },
+    {
+      "path": "assets/atlas.svg",
+      "sha256": "ec85a625d6728b11487ec2eb10c48a69490990bc449eb2de5e77007bdafbce84"
+    },
+    {
+      "path": "app.js",
+      "sha256": "84748bf14a46bc156247c598739adc769925dffbc6467df602eea504bfff8f9f"
+    },
+    {
+      "path": "data.js",
+      "sha256": "2dbdc03b792e7c045608fb641f746dc37ea7d54a8a825a8ea0d42de50072b825"
+    },
+    {
+      "path": "i18n.js",
+      "sha256": "d8678bd8a702cbde45093ae0098e3332fc3d476fd5bdb19856cd491ee76b5998"
+    },
+    {
+      "path": "station-inventory.js",
+      "sha256": "70121fb9bda72c8a9109700ea6aac986db5852b0db214103b1e93e3c7ee90063"
+    },
+    {
+      "path": "analysis.js",
+      "sha256": "88bc82d33551dbb4626ec3d84257ab8145a4349522212e4a6db2d8d4d975ed39"
+    },
+    {
+      "path": "spatial-engine.js",
+      "sha256": "8f70da36ad16e85c67393257ae4108b296b5bf821b67dc924d8409bd96909fda"
+    },
+    {
+      "path": "spatial-data.js",
+      "sha256": "6de8ec6f37b8065b44207191603436c8ed25c7c2a94899d6c016cef4af56ff51"
+    },
+    {
+      "path": "spatial-ui.js",
+      "sha256": "c54dd3774e4610f21b29cbb455704eb21fe92a8fb0fe876fb056d3f48e6d3036"
+    },
+    {
+      "path": "network-engine.js",
+      "sha256": "5ab110b844d0717c6f0eb9c45a03484a6e30b26257632aed3b8826b58239857f"
+    },
+    {
+      "path": "comparison-lab.js",
+      "sha256": "8d6b9493e3d32391843c86bcc890af33b736796d17f7d539f6108f21f90b7016"
+    },
+    {
+      "path": "exact-benchmark.js",
+      "sha256": "798235830be6914261d957fe4e62ad2512508871c893fb203958fd36484ad86d"
+    },
+    {
+      "path": "metadata.js",
+      "sha256": "fc13cc71c54260358e48585b3115a331c6849cf51af3f9bcb5c2f99e35a2a6ee"
+    },
+    {
+      "path": "validation.js",
+      "sha256": "6bdfc6af0c29d287ae61f1e9466773c17c98133a5b55f25f90350ae180a4d3d4"
+    },
+    {
+      "path": "planning-ui.js",
+      "sha256": "8ce15a2ef9a5017e6b8f8bf7cee45b1a985710245971c64620d1d64dd19ab906"
+    },
+    {
+      "path": "copy.js",
+      "sha256": "b5f15fa44d10a801490cded50b6b834a8fd6a8ca25db2021360a1a1d4b39c4ed"
+    },
+    {
+      "path": "offline-grid.js",
+      "sha256": "467ccadddaaa15602786952970eb7e8af7e7a727fbcc600ee5ff1a36b9600609"
+    },
+    {
+      "path": "workspace-map.js",
+      "sha256": "9689f882784c0e84354ddb6988137a76e5ec585a51f711c5605f8619a8e66a41"
+    },
+    {
+      "path": "vendor/leaflet/leaflet.css",
+      "sha256": "337bfca5cabd03b39815b2700febe2b3b7edf55921c59cd49f88ecb328212303"
+    },
+    {
+      "path": "vendor/leaflet/leaflet.js",
+      "sha256": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a"
+    },
+    {
+      "path": "vendor/leaflet/LICENSE",
+      "sha256": "53e8dc25862014e4324741ca18fbe3611e11d42ef69f59f86ea8c5389647d4cb"
+    },
+    {
+      "path": "vendor/leaflet/images/layers-2x.png",
+      "sha256": "066daca850d8ffbef007af00b06eac0015728dee279c51f3cb6c716df7c42edf"
+    },
+    {
+      "path": "vendor/leaflet/images/layers.png",
+      "sha256": "1dbbe9d028e292f36fcba8f8b3a28d5e8932754fc2215b9ac69e4cdecf5107c6"
+    },
+    {
+      "path": "vendor/leaflet/images/marker-icon-2x.png",
+      "sha256": "00179c4c1ee830d3a108412ae0d294f55776cfeb085c60129a39aa6fc4ae2528"
+    },
+    {
+      "path": "vendor/leaflet/images/marker-icon.png",
+      "sha256": "574c3a5cca85f4114085b6841596d62f00d7c892c7b03f28cbfa301deb1dc437"
+    },
+    {
+      "path": "vendor/leaflet/images/marker-shadow.png",
+      "sha256": "264f5c640339f042dd729062cfc04c17f8ea0f29882b538e3848ed8f10edb4da"
+    }
+  ],
+  "generatedSpatialArtifacts": {
+    "generator": "node scripts/build-spatial-browser.cjs",
+    "files": [
+      {
+        "path": "data/spatial-demand.json",
+        "sha256": "261b7e83d6f3458d1e73c4251366a398b32775f1ecd07e5a49c5a364ddf0a2a5"
+      },
+      {
+        "path": "data/spatial-demand.geojson",
+        "sha256": "4876f74b7e7a451a98349af6ae6d20c551f753bdba94d1bca32e317a73d9f1e1"
+      },
+      {
+        "path": "spatial-data.js",
+        "sha256": "6de8ec6f37b8065b44207191603436c8ed25c7c2a94899d6c016cef4af56ff51"
+      }
+    ]
+  },
+  "supportingReproducibilityFiles": [
+    {
+      "path": "README.md"
+    },
+    {
+      "path": "requirements-gis.txt"
+    },
+    {
+      "path": "release-manifest.json"
+    },
+    {
+      "path": "scripts/build-spatial-demand.py"
+    },
+    {
+      "path": "scripts/build-spatial-browser.cjs"
+    },
+    {
+      "path": "scripts/build-release-manifest.mjs"
+    },
+    {
+      "path": "scripts/check-release-manifest.mjs"
+    },
+    {
+      "path": "scripts/evaluate-spatial.cjs"
+    },
+    {
+      "path": "scripts/check-pages.mjs"
+    },
+    {
+      "path": "scripts/browser-test.mjs"
+    },
+    {
+      "path": "scripts/serve.mjs"
+    },
+    {
+      "path": "tests/spatial-engine.test.cjs"
+    },
+    {
+      "path": "tests/release-hardening.test.cjs"
+    },
+    {
+      "path": "tests/test_spatial_preprocessing.py"
+    },
+    {
+      "path": "data/spatial-provenance.json"
+    },
+    {
+      "path": "data/source-registry.json"
+    },
+    {
+      "path": "data/station-registry.json"
+    },
+    {
+      "path": "data/spatial-scenarios.json"
+    },
+    {
+      "path": "data/network-scenarios.json"
+    },
+    {
+      "path": "data/boundary/haldia-amrut-ulb.geojson"
+    },
+    {
+      "path": "data/archive/station-registry-v2.json"
+    },
+    {
+      "path": "data/archive/network-scenarios-v2.json"
+    },
+    {
+      "path": "docs/NETWORK_SCENARIOS.md"
+    },
+    {
+      "path": "docs/SPATIAL_DATA_PROVENANCE.md"
+    },
+    {
+      "path": "docs/OPTIMIZATION_METHODOLOGY.md"
+    },
+    {
+      "path": "docs/SPATIAL_BENCHMARK_RESULTS.md"
+    },
+    {
+      "path": "docs/BENCHMARK_TIMING.md"
+    },
+    {
+      "path": "docs/RECOMMENDATION_EXPLAINABILITY.md"
+    },
+    {
+      "path": "docs/REPRODUCIBILITY.md"
+    },
+    {
+      "path": "docs/RELEASE_CHECKLIST.md"
+    },
+    {
+      "path": "docs/DEMO_SCRIPT.md"
+    },
+    {
+      "path": "docs/MODEL_LIMITATIONS.md"
+    },
+    {
+      "path": "docs/BROWSER_VERIFICATION.md"
+    },
+    {
+      "path": "docs/screenshots/phase5/README.md"
+    },
+    {
+      "path": "docs/research/EVIDENCE_RECONCILIATION.md"
+    },
+    {
+      "path": "docs/FINITE_MODEL_VERIFICATION.md"
+    },
+    {
+      "path": "docs/STABILITY_ANALYSIS.md"
+    }
+  ],
+  "generatedBenchmarkOutputs": [
+    "docs/SPATIAL_BENCHMARK_RESULTS.json",
+    "docs/SPATIAL_BENCHMARK_RESULTS.md"
+  ],
+  "historicalAndResearchArtifacts": {
+    "preserved": [
+      "data/archive/**",
+      "data/reference/**",
+      "docs/BENCHMARK_RESULTS.md",
+      "docs/SCIENTIFIC_BENCHMARK.json",
+      "docs/SCIENTIFIC_BENCHMARK.csv",
+      "docs/LAB_*",
+      "docs/SCIENTIFIC_AUDIT.md",
+      "docs/FINITE_MODEL_VERIFICATION.md"
+    ],
+    "note": "Historical/legacy prototype outputs are not spatial-v1 results."
+  },
+  "localOnlyInputs": [
+    "data/raw/**",
+    "data/raw/ind_ppp_2020_1km_Aggregated_UNadj.tif"
+  ],
+  "ignoredEnvironmentAndTemporaryFiles": [
+    ".venv/**",
+    ".uv-cache/**",
+    "tmp/**"
+  ],
+  "runtimeExternalServices": [
+    "Google Fonts (optional)",
+    "external map tiles",
+    "remote geocoding",
+    "Open-Meteo wind context"
+  ],
+  "scientificBoundary": "Static planner proposes computational investigation zones under explicit assumptions. It does not measure pollution, validate exposure or establish site feasibility."
+}

@@ -1,0 +1,46 @@
+{
+  "provisional": {
+    "id": "provisional",
+    "label": "Report-listed provisional continuous",
+    "stationIds": [
+      "wbpcb25_wbpcb",
+      "wbpcb25_college",
+      "wbpcb25_police",
+      "wbpcb25_paranchak"
+    ],
+    "status": "provisional",
+    "note": "Section 3.2 continuous names linked to Table 3.1; no current operation verified."
+  },
+  "official": {
+    "id": "official",
+    "label": "Officially verified operational",
+    "stationIds": [],
+    "status": "unavailable",
+    "note": "No dated independent official operational evidence."
+  },
+  "historical": {
+    "id": "historical",
+    "label": "Historical research reference",
+    "stationIds": [
+      "study23_chakdwipa",
+      "study23_riverside",
+      "study23_hospital",
+      "study23_aegis",
+      "study23_global"
+    ],
+    "status": "historical",
+    "note": "Temporary 2022–23 study sites; not permanent stations."
+  },
+  "previous": {
+    "id": "previous",
+    "label": "Previous prototype",
+    "stationIds": [
+      "wbpcb25_supermarket",
+      "wbpcb25_wbpcb",
+      "wbpcb25_college",
+      "wbpcb25_police"
+    ],
+    "status": "reproducibility-only",
+    "note": "Previous mixed-type baseline includes manual Supermarket."
+  }
+}

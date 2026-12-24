@@ -1,0 +1,197 @@
+{
+  "config": {
+    "scenario": "provisional",
+    "radius": 2000,
+    "budget": 3,
+    "objective": "population",
+    "seeds": {
+      "first": 1,
+      "last": 100
+    },
+    "sampling": "Fisher–Yates with 32-bit LCG; without replacement",
+    "coverage": "representative point of clipped cell within spherical distance",
+    "dataset": "spatial-v1"
+  },
+  "counts": {
+    "units": 147,
+    "candidates": 146,
+    "weight": 152049.04899862022
+  },
+  "methods": {
+    "existing": {
+      "selected": [],
+      "after": {
+        "coveredUnits": 30,
+        "geographic": 0.20408163265306123,
+        "population": 0.3115690199448995,
+        "coveredWeight": 47373.77318005412,
+        "uncoveredUnits": 117,
+        "uncoveredWeight": 104675.27581856615,
+        "meanDistance": 4839.693882471757,
+        "medianDistance": 3656.7800815789005,
+        "p90Distance": 10307.422833406488,
+        "maxDistance": 12980.324933492804,
+        "overlapUnits": 9,
+        "distanceCompleteness": 147,
+        "landUse": null
+      }
+    },
+    "distance": {
+      "selected": [
+        "zone45_620_2449",
+        "zone45_620_2441",
+        "zone45_613_2445"
+      ],
+      "after": {
+        "coveredUnits": 50,
+        "geographic": 0.3401360544217687,
+        "population": 0.4173433505025042,
+        "coveredWeight": 63456.65954980362,
+        "uncoveredUnits": 97,
+        "uncoveredWeight": 88592.38944881666,
+        "meanDistance": 2444.1567491191236,
+        "medianDistance": 2414.116244581141,
+        "p90Distance": 3864.1914129585116,
+        "maxDistance": 5263.334976009126,
+        "overlapUnits": 9,
+        "distanceCompleteness": 147,
+        "landUse": null
+      }
+    },
+    "static": {
+      "selected": [
+        "zone45_615_2440",
+        "zone45_616_2440",
+        "zone45_616_2441"
+      ],
+      "after": {
+        "coveredUnits": 50,
+        "geographic": 0.3401360544217687,
+        "population": 0.6351955148769769,
+        "coveredWeight": 96580.87396523329,
+        "uncoveredUnits": 97,
+        "uncoveredWeight": 55468.175033386986,
+        "meanDistance": 2990.978567494417,
+        "medianDistance": 2560.1648827419895,
+        "p90Distance": 5786.260543066282,
+        "maxDistance": 8334.470255180875,
+        "overlapUnits": 21,
+        "distanceCompleteness": 147,
+        "landUse": null
+      }
+    },
+    "greedy": {
+      "selected": [
+        "zone45_615_2440",
+        "zone45_618_2442",
+        "zone45_609_2436"
+      ],
+      "after": {
+        "coveredUnits": 70,
+        "geographic": 0.47619047619047616,
+        "population": 0.7549856537234255,
+        "coveredWeight": 114794.85065624848,
+        "uncoveredUnits": 77,
+        "uncoveredWeight": 37254.19834237179,
+        "meanDistance": 2427.714863970724,
+        "medianDistance": 2124.6569270735117,
+        "p90Distance": 4882.115983834048,
+        "maxDistance": 6703.101005239613,
+        "overlapUnits": 10,
+        "distanceCompleteness": 147,
+        "landUse": null
+      }
+    }
+  },
+  "random": {
+    "trials": 100,
+    "metrics": {
+      "population": {
+        "mean": 0.47138887845825894,
+        "median": 0.45493584341961235,
+        "min": 0.3258947356094129,
+        "max": 0.6784007619390126
+      },
+      "geographic": {
+        "mean": 0.3705442176870747,
+        "median": 0.3741496598639456,
+        "min": 0.272108843537415,
+        "max": 0.4489795918367347
+      },
+      "coveredWeight": {
+        "mean": 71674.23067810448,
+        "median": 69172.56234733728,
+        "min": 49551.98462306802,
+        "max": 103150.19069276625
+      },
+      "meanDistance": {
+        "mean": 2852.678688535619,
+        "median": 2743.7546003790135,
+        "min": 2274.9298631856054,
+        "max": 4489.02901540022
+      },
+      "medianDistance": {
+        "mean": 2492.907437064664,
+        "median": 2432.049692024397,
+        "min": 2125.3734924090277,
+        "max": 3234.3419857752597
+      },
+      "p90Distance": {
+        "mean": 5536.949077896175,
+        "median": 5126.809102555653,
+        "min": 3656.7800815789005,
+        "max": 10307.422833406488
+      },
+      "overlapUnits": {
+        "mean": 14.43,
+        "median": 14,
+        "min": 9,
+        "max": 23
+      }
+    }
+  },
+  "benchmark": {
+    "status": "exact",
+    "combinations": 518812,
+    "gain": 67421.07747619433,
+    "selected": [
+      "zone45_609_2436",
+      "zone45_615_2440",
+      "zone45_618_2442"
+    ],
+    "after": {
+      "coveredUnits": 70,
+      "geographic": 0.47619047619047616,
+      "population": 0.7549856537234255,
+      "coveredWeight": 114794.85065624848,
+      "uncoveredUnits": 77,
+      "uncoveredWeight": 37254.19834237179,
+      "meanDistance": 2427.714863970724,
+      "medianDistance": 2124.6569270735117,
+      "p90Distance": 4882.115983834048,
+      "maxDistance": 6703.101005239613,
+      "overlapUnits": 10,
+      "distanceCompleteness": 147,
+      "landUse": null
+    },
+    "runtimeMs": 49,
+    "solver": "exhaustive enumeration",
+    "hardware": {
+      "node": "v26.13.0",
+      "platform": "win32",
+      "arch": "x64",
+      "cpu": "Intel(R) Core(TM) Ultra 5 225H"
+    },
+    "constraints": "at most budget, fixed provisional baseline, no locks or exclusions",
+    "objective": "additional modeled population weight within radius",
+    "matrix": [
+      147,
+      146
+    ]
+  },
+  "stability": {
+    "configurations": 50,
+    "pairs": 1225,
+    "meanJaccard": 0.13714285714285687
+  }
+}

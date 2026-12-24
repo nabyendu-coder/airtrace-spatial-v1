@@ -1,0 +1,21 @@
+{
+  "population": {
+    "product": "WorldPop India 2020 1 km UN-adjusted population count",
+    "metadataUrl": "https://hub.worldpop.org/geodata/summary?id=36811",
+    "downloadUrl": "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2020/IND/ind_ppp_2020_1km_Aggregated_UNadj.tif",
+    "referenceYear": 2020,
+    "units": "modelled persons per source pixel",
+    "license": "CC BY 4.0; WorldPop, University of Southampton",
+    "acquired": "2026-12-24",
+    "limitations": "Modelled counts, not census counts; approximately 1 km at the equator. Fractional allocation assumes uniform distribution within each pixel."
+  },
+  "boundary": {
+    "product": "India Geodata WB AMRUT ULBs, Haldia ULB_Code 250234",
+    "catalogUrl": "https://yashveeeeeeer.github.io/india-geodata/datasets/urban-wards/",
+    "downloadUrl": "https://github.com/yashveeeeeeer/india-geodata/releases/download/urban/boundaries/WB_AMRUT_ULBs.geojsonl.7z",
+    "referenceYear": null,
+    "license": "Catalog CC0; original AMRUT geometry reuse terms require confirmation",
+    "acquired": "2026-12-24",
+    "limitations": "Alternative urban local body polygon, not verified as current legal municipal boundary."
+  }
+}

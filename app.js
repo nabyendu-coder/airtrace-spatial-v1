@@ -3,12 +3,20 @@
   const WIND_FALLBACK = { speed: 14, direction: 215 };
   const weights = { distance: 35, population: 25, wind: 20, vulnerability: 20 };
   const simulated = new Set();
+  let planning = null;
+  let spatial = null;
+  const A = AirtraceAnalysis;
+  const N = AirtraceNetwork;
+  const radius = () => planning ? planning.state.radius : 2000;
+  const documented = () => planning ? planning.stations() : EXISTING_STATIONS;
+  const quality = AirtraceValidation.validate([...EXISTING_STATIONS, ...CANDIDATE_ZONES], DATASETS);
   const candidateMarkers = new Map();
   const virtualMarkers = new Map();
   const virtualRings = new Map();
   let stationMarkers = [];
   let wind = { ...WIND_FALLBACK };
   let windIsLive = false;
+  let windAt = null;
   let windLoaded = false;
   let selectedId = null;
   let searchPin = null;
@@ -16,7 +24,8 @@
   let lastSearchResult = null;
   let activeRoute = 'cover';
   let currentLang = localStorage.getItem('airtrace_lang') === 'bn' ? 'bn' : 'en';
-  let currentTheme = localStorage.getItem('airtrace_theme') === 'dark' ? 'dark' : 'light';
+  const savedTheme = localStorage.getItem('airtrace_theme');
+  let currentTheme = savedTheme === 'light' ? 'light' : 'dark';
   let lastCoverage = 0;
   let coverageAnimFrame = null;
   let scoreAnimFrame = null;
@@ -40,6 +49,8 @@
      ========================================================= */
   const map = L.map('map', { zoomControl: false }).setView(MAP_CENTER, DEFAULT_ZOOM);
   L.control.zoom({ position: 'bottomright' }).addTo(map);
+  const referenceGrid=AirtraceReferenceGrid(map);
+  const workspaceMap=AirtraceWorkspaceMap(map);
 
   const satellite = L.tileLayer(
     'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
@@ -55,6 +66,10 @@
     maxZoom: 19,
     className: 'osm-dark-tiles'
   });
+  for (const layer of [satellite, lightStreet, darkStreet]) {
+    layer.on('tileerror', () => { $('tile-status').hidden=false; });
+    layer.on('tileload', () => { $('tile-status').hidden=true; });
+  }
 
   // Esri Satellite opens first by default
   satellite.addTo(map);
@@ -71,7 +86,7 @@
 
   function markerIcon(kind, extra = '', size = 20) {
     return L.divIcon({
-      className: 'marker-wrap',
+      className: 'marker-wrap '+kind,
       html: `<span class="marker ${kind} ${extra}"></span>`,
       iconSize: [size, size],
       iconAnchor: [size / 2, size / 2]
@@ -81,85 +96,50 @@
   /* =========================================================
      Core Scoring & Geospatial Logic (preserved verbatim)
      ========================================================= */
-  function bearing(from, to) {
-    const rad = Math.PI / 180;
-    const lat1 = from[0] * rad, lat2 = to[0] * rad, dLng = (to[1] - from[1]) * rad;
-    const y = Math.sin(dLng) * Math.cos(lat2);
-    const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
-    return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
-  }
-
-  function angularDifference(a, b) {
-    return Math.abs(((a - b + 540) % 360) - 180);
+  function windRelationAt(lat, lng) {
+    return A.windRelation(INDUSTRIAL_CORE, [lat,lng], wind.direction);
   }
 
   function activeStations() {
     const virtual = [...simulated].map((id) => {
       const zone = CANDIDATE_ZONES.find((item) => item.id === id);
-      return { ...zone, radius: 2000, type: 'Simulated sensor', isVirtual: true };
+      return { ...zone, radius: radius(), type: 'Simulated sensor', isVirtual: true };
     });
-    return [...EXISTING_STATIONS, ...virtual];
+    return [...documented(), ...virtual];
   }
 
   function nearestStationInfo(lat, lng, useBaselineOnly = false) {
-    const list = useBaselineOnly ? EXISTING_STATIONS : activeStations();
-    let best = list[0];
-    let bestDist = Infinity;
-    list.forEach((station) => {
-      const d = map.distance([lat, lng], [station.lat, station.lng]);
-      if (d < bestDist) {
-        bestDist = d;
-        best = station;
-      }
-    });
-    return { station: best, distance: bestDist };
+    return A.nearest({lat, lng}, useBaselineOnly ? documented() : activeStations());
   }
 
   function nearestDistance(zone) {
     return nearestStationInfo(zone.lat, zone.lng, false).distance;
   }
+  const kmText = (metres, digits=2) => Number.isFinite(metres) ? (metres/1000).toFixed(digits)+' km' : '—';
+  const populationText = (zone, locale) => Number.isFinite(zone.estimatedPopulation) && zone.estimatedPopulation>=0
+    ? zone.estimatedPopulation.toLocaleString(locale) : '—';
 
   function baselineCoveragePercent() {
-    const population = CANDIDATE_ZONES.reduce((sum, zone) => sum + zone.estimatedPopulation, 0);
-    const covered = CANDIDATE_ZONES
-      .filter((zone) => nearestStationInfo(zone.lat, zone.lng, true).distance <= 2000)
-      .reduce((sum, zone) => sum + zone.estimatedPopulation, 0);
-    return Math.round(covered / population * 100);
+    const f=N.coverage(CANDIDATE_ZONES, documented(), radius()).popFraction;
+    return f===null?null:f*100;
   }
-
   function coveragePercent() {
-    const population = CANDIDATE_ZONES.reduce((sum, zone) => sum + zone.estimatedPopulation, 0);
-    const covered = CANDIDATE_ZONES
-      .filter((zone) => nearestDistance(zone) <= 2000)
-      .reduce((sum, zone) => sum + zone.estimatedPopulation, 0);
-    return Math.round(covered / population * 100);
+    const f=N.coverage(CANDIDATE_ZONES, activeStations(), radius()).popFraction;
+    return f===null?null:f*100;
   }
-
   function scoreDetails(zone) {
-    const gap = Math.min(1, nearestDistance(zone) / 6000);
-    const population = zone.populationDensityScore / 10;
-    // Open-Meteo reports meteorological direction FROM; reverse it to get flow TO.
-    const windTo = (wind.direction + 180) % 360;
-    const alignment = 1 - angularDifference(bearing(INDUSTRIAL_CORE, [zone.lat, zone.lng]), windTo) / 180;
-    const vulnerability = (zone.industrialActivityScore + zone.vulnerabilityScore) / 20;
-    const components = {
-      distance: gap * weights.distance,
-      population: population * weights.population,
-      wind: alignment * weights.wind,
-      vulnerability: vulnerability * weights.vulnerability
-    };
-    const totalWeight = Object.values(weights).reduce((sum, value) => sum + value, 0) || 1;
-    return {
-      score: Math.round(Object.values(components).reduce((sum, value) => sum + value, 0) / totalWeight * 100),
-      components,
-      alignment,
-      windTo
-    };
+    const {toward:windTo, alignment} = windRelationAt(zone.lat,zone.lng);
+    const result = N.scoreCandidate(zone, documented(), weights);
+    const {distance,population,activity,sensitivity}=result.contributions;
+    return {score: result.value===null?null:Math.round(result.value*100),
+      components: Object.fromEntries(Object.entries({distance,population,wind:activity,vulnerability:sensitivity})
+        .filter(([,v])=>Number.isFinite(v))),
+      alignment, windTo};
   }
-
   function tierFor(score, isSimulated = false) {
     const p = t().planner;
     if (isSimulated) return { key: 'virtual', label: p.tierVirtual };
+    if (score===null) return { key:'unknown', label:p.scoreUnavailable };
     if (score >= 70) return { key: 'high', label: p.tierHigh };
     if (score >= 45) return { key: 'medium', label: p.tierMedium };
     return { key: 'low', label: p.tierLow };
@@ -206,13 +186,15 @@
     stationMarkers = [];
     const tealColor = currentTheme === 'dark' ? '#34d3bf' : '#0f766e';
 
-    EXISTING_STATIONS.forEach((station) => {
+    documented().forEach((station) => {
       const st = stationText(station.id);
-      const m = L.marker([station.lat, station.lng], { icon: markerIcon('station', '', 17) })
+      const verified=station.status==='operational-verified' && !!station.statusEvidence;
+      const m = L.marker([station.lat, station.lng], { icon: markerIcon('station', verified?'verified-station':'', 17) })
         .addTo(map)
-        .bindTooltip(`<strong>${st.name}</strong><br>${st.type}`, { direction: 'top', offset: [0, -8] });
+        .bindTooltip(`<strong>${st.name}</strong><br>${station.status==='operational-verified' && station.statusEvidence?station.statusEvidence:(currentLang==='bn'?'অবস্থা যাচাইহীন':'Status unverified')}`, { direction: 'top', offset: [0, -8] });
       const c = L.circle([station.lat, station.lng], {
-        radius: station.radius,
+        radius: radius(),
+        className: 'station-ring',
         color: tealColor,
         weight: 1.5,
         opacity: 0.65,
@@ -234,6 +216,8 @@
       const size = kind === 'high' ? 20 : kind === 'medium' ? 18 : 16;
       const classes = [
         score >= 70 ? 'pulse' : '',
+        nearestDistance(zone) <= radius() ? 'coverage-covered' : 'coverage-gap',
+        A.nearest(zone, documented()).distance > radius() && nearestDistance(zone) <= radius() ? 'newly-covered' : '',
         selectedId === zone.id ? 'is-selected' : ''
       ].filter(Boolean).join(' ');
       const marker = L.marker([zone.lat, zone.lng], {
@@ -241,7 +225,7 @@
         zIndexOffset: selectedId === zone.id ? 600 : score >= 70 ? 300 : 100
       })
         .addTo(map)
-        .bindTooltip(`<strong>${zt.short}</strong><br>${t().planner.unmonitored} · ${t().planner.tooltipPriority} ${score}`, { direction: 'top', offset: [0, -10] });
+        .bindTooltip(`<strong>${zt.short}</strong><br>${t().planner.unmonitored} · ${t().planner.tooltipPriority} ${score ?? '—'}`, { direction: 'top', offset: [0, -10] });
       marker.on('click', () => selectZone(zone.id, { animate: true, fly: true }));
       candidateMarkers.set(zone.id, marker);
     });
@@ -275,9 +259,9 @@
           <span class="zone-rank">${String(index + 1).padStart(2, '0')}</span>
           <span class="zone-body">
             <span class="zone-name">${zt.name}</span>
-            <span class="zone-meta">${p.unmonitored} · ${(nearestDistance(zone) / 1000).toFixed(1)} ${p.kmAway}</span>
+            <span class="zone-meta">${p.unmonitored} · ${kmText(nearestDistance(zone),1)}</span>
           </span>
-          <span class="zone-score">${score}</span>
+          <span class="zone-score">${score ?? '—'}</span>
         </button>`;
     }).join('') || `<p class="empty-list">${p.emptyList}</p>`;
 
@@ -303,38 +287,43 @@
   }
 
   function updateCoverage() {
+    workspaceMap.render(CANDIDATE_ZONES,documented(),activeStations(),radius(),currentLang);
     const base = baselineCoveragePercent();
     const pct = coveragePercent();
     const ring = $('coverage-ring');
-    if (ring) ring.style.setProperty('--p', pct);
+    const displayPct=x=>x===null?'—':Math.round(x)+'%';
+    if (ring) ring.style.setProperty('--p', pct ?? 0);
 
     if (coverageAnimFrame) cancelAnimationFrame(coverageAnimFrame);
     const startVal = $('coverage-kpi').textContent === '—' ? 0 : lastCoverage;
-    animateNumber($('coverage-kpi'), startVal, pct, '%', 620, (ref) => { coverageAnimFrame = ref; });
+    if (pct===null) $('coverage-kpi').textContent='—';
+    else animateNumber($('coverage-kpi'), startVal ?? 0, Math.round(pct), '%', 620, (ref) => { coverageAnimFrame = ref; });
     lastCoverage = pct;
 
-    $('sensor-kpi').textContent = EXISTING_STATIONS.length + simulated.size;
+    $('sensor-kpi').textContent = documented().length + simulated.size;
 
     // Before vs After bars
-    $('ba-base-bar').style.width = `${base}%`;
-    $('ba-plan-bar').style.width = `${pct}%`;
-    $('ba-base-val').textContent = `${base}%`;
-    $('ba-plan-val').textContent = `${pct}%`;
-    const diff = pct - base;
-    $('ba-delta').textContent = diff > 0 ? `+${diff}%` : '';
+    $('ba-base-bar').style.width = `${base ?? 0}%`;
+    $('ba-plan-bar').style.width = `${pct ?? 0}%`;
+    $('ba-base-val').textContent = displayPct(base);
+    $('ba-plan-val').textContent = displayPct(pct);
+    const diff = base===null || pct===null ? null : pct-base;
+    $('ba-delta').textContent = diff > 0 ? `+${diff.toFixed(1)} pp` : '';
 
     // Cover & story stats synced with live data
     $('cover-stat-stations').textContent = EXISTING_STATIONS.length;
     $('cover-stat-zones').textContent = CANDIDATE_ZONES.length;
-    $('cover-stat-covered').textContent = `${base}%`;
+    const defaultFraction=N.coverage(CANDIDATE_ZONES, EXISTING_STATIONS, 2000).popFraction;
+    const defaultBase=defaultFraction===null?null:Number((defaultFraction*100).toFixed(1));
+    $('cover-stat-covered').textContent = displayPct(defaultBase);
 
-    const totalPop = CANDIDATE_ZONES.reduce((s, z) => s + z.estimatedPopulation, 0);
+    const totalPop = N.coverage(CANDIDATE_ZONES, EXISTING_STATIONS, 2000).popTotal;
     const locale = currentLang === 'bn' ? 'bn-IN' : 'en-IN';
-    $('story-covered-pct').textContent = `${base}%`;
-    $('story-uncovered-pct').textContent = `${100 - base}%`;
-    $('story-total-pop').textContent = totalPop.toLocaleString(locale);
+    $('story-covered-pct').textContent = displayPct(defaultBase);
+    $('story-uncovered-pct').textContent = displayPct(defaultBase===null?null:100-defaultBase);
+    $('story-total-pop').textContent = totalPop===null?'—':totalPop.toLocaleString(locale);
     $('story-gap-copy').textContent =
-      `${t().story.ch2BodyPrefix}${base}%${t().story.ch2BodyMid}${100 - base}%${t().story.ch2BodySuffix}`;
+      `${t().story.ch2BodyPrefix}${displayPct(defaultBase)}${t().story.ch2BodyMid}${displayPct(defaultBase===null?null:100-defaultBase)}${t().story.ch2BodySuffix}`;
 
     renderPlanChips();
   }
@@ -372,11 +361,9 @@
 
     if (fly) {
       const targetZoom = Math.max(map.getZoom(), 14);
-      if (prefersReducedMotion()) {
-        map.setView([zone.lat, zone.lng], targetZoom, { animate: false });
-      } else {
-        map.flyTo([zone.lat, zone.lng], targetZoom, { duration: 0.85, easeLinearity: 0.25 });
-      }
+      map.stop();
+      map.invalidateSize({pan:false});
+      map.setView([zone.lat, zone.lng], targetZoom, {animate:false});
     }
 
     $('inspector-empty').hidden = true;
@@ -401,7 +388,7 @@
           <p class="detail-status">${isSimulated ? p.statusSimulated : p.statusUnmonitored}</p>
 
           <div class="detail-score" data-tier="${tier.key}">
-            <div class="score-ring" style="--p:0" aria-label="${p.priorityLabel} ${score}/100">
+            <div class="score-ring" style="--p:0" aria-label="${p.priorityLabel} ${score ?? '—'}/100">
               <div class="score-ring-inner">
                 <span class="score-ring-num" id="inspector-score-num">0</span>
                 <span class="score-ring-denom">/ 100</span>
@@ -416,11 +403,11 @@
           <section class="detail-section">
             <h3>${p.spatialHeading}</h3>
             <dl class="context-list">
-              <div class="context-row"><dt>${p.ctxNearest}</dt><dd id="ctx-dist">${(nearestDistance(zone) / 1000).toFixed(2)} km</dd></div>
-              <div class="context-row"><dt>${p.ctxWindRel}</dt><dd id="ctx-wind-rel">${alignment >= 0.65 ? p.downwind : p.crosswind} · ${windTo}°</dd></div>
-              <div class="context-row"><dt>${p.ctxWindSpeed}</dt><dd id="ctx-wind-speed">${wind.speed} km/h · ${wind.direction}°</dd></div>
+              <div class="context-row"><dt>${p.ctxNearest}</dt><dd id="ctx-dist">${kmText(nearestDistance(zone))}</dd></div>
+              <div class="context-row"><dt>${p.ctxWindRel}</dt><dd id="ctx-wind-rel">${alignment===null?'—':alignment >= 0.65 ? p.downwind : p.crosswind} · ${windTo}°</dd></div>
+              <div class="context-row"><dt>${p.ctxWindSpeed}</dt><dd id="ctx-wind-speed">${windDescription()}</dd></div>
               <div class="context-row"><dt>${p.ctxLand}</dt><dd>${zt.landUse}</dd></div>
-              <div class="context-row"><dt>${p.ctxPop}</dt><dd>${zone.estimatedPopulation.toLocaleString(locale)}</dd></div>
+              <div class="context-row"><dt>${p.ctxPop}</dt><dd>${populationText(zone,locale)}</dd></div>
             </dl>
           </section>
 
@@ -432,7 +419,7 @@
           <section class="detail-section">
             <h3>${p.breakdownHeading}</h3>
             ${Object.entries(components).map(([key, value]) => {
-              const normalized = Math.round(value / (weights[key] || 1) * 100);
+              const normalized = Math.round(value * 100);
               return `
                 <div class="breakdown" data-key="${key}">
                   <div class="breakdown-head"><span>${labels[key]}</span><b>${normalized}%</b></div>
@@ -458,9 +445,9 @@
       const numEl = $('inspector-score-num');
       const bars = inspector.querySelectorAll('.bar i');
 
-      if (prefersReducedMotion()) {
-        ringEl.style.setProperty('--p', score);
-        numEl.textContent = score;
+      if (prefersReducedMotion() || score===null) {
+        ringEl.style.setProperty('--p', score ?? 0);
+        numEl.textContent = score ?? '—';
         bars.forEach((bar) => { bar.style.width = `${bar.dataset.target}%`; });
       } else {
         requestAnimationFrame(() => {
@@ -479,15 +466,15 @@
 
       const scoreBox = inspector.querySelector('.detail-score');
       scoreBox.dataset.tier = tier.key;
-      existingRing.style.setProperty('--p', score);
-      existingRing.setAttribute('aria-label', `${p.priorityLabel} ${score}/100`);
-      $('inspector-score-num').textContent = score;
-      $('ctx-dist').textContent = `${(nearestDistance(zone) / 1000).toFixed(2)} km`;
-      $('ctx-wind-rel').textContent = `${alignment >= 0.65 ? p.downwind : p.crosswind} · ${windTo}°`;
-      $('ctx-wind-speed').textContent = `${wind.speed} km/h · ${wind.direction}°`;
+      existingRing.style.setProperty('--p', score ?? 0);
+      existingRing.setAttribute('aria-label', `${p.priorityLabel} ${score ?? '—'}/100`);
+      $('inspector-score-num').textContent = score ?? '—';
+      $('ctx-dist').textContent = kmText(nearestDistance(zone));
+      $('ctx-wind-rel').textContent = `${alignment===null?'—':alignment >= 0.65 ? p.downwind : p.crosswind} · ${windTo}°`;
+      $('ctx-wind-speed').textContent = windDescription();
 
       Object.entries(components).forEach(([key, value]) => {
-        const normalized = Math.round(value / (weights[key] || 1) * 100);
+        const normalized = Math.round(value * 100);
         const row = inspector.querySelector(`.breakdown[data-key="${key}"]`);
         if (!row) return;
         row.querySelector('b').textContent = `${normalized}%`;
@@ -501,11 +488,15 @@
       simBtn.textContent = isSimulated ? p.simulateRemove : p.simulateAdd;
     }
 
+    inspector.querySelector('.recommendation-detail')?.remove();
+    const recommendation=planning?.recommendationHTML(id);
+    if (recommendation) inspector.querySelector('.inspector-body').insertAdjacentHTML('beforeend',recommendation);
     renderPriorityList();
     renderMarkers();
   }
 
   function toggleSensor(id) {
+    if (planning) planning.clearResult();
     const zone = CANDIDATE_ZONES.find((item) => item.id === id);
     const p = t().planner;
     const beforePct = coveragePercent();
@@ -530,7 +521,8 @@
         .bindTooltip(`${p.tooltipSim} · ${shortName}`, { direction: 'top', offset: [0, -10] });
       marker.on('click', () => selectZone(zone.id, { animate: true, fly: true }));
       const ring = L.circle([zone.lat, zone.lng], {
-        radius: 2000,
+        radius: radius(),
+        className: 'proposal-ring',
         color: simColor,
         weight: 2,
         opacity: 0.8,
@@ -542,8 +534,8 @@
     }
 
     const afterPct = coveragePercent();
-    const delta = afterPct - beforePct;
-    const deltaMsg = delta === 0 ? p.toastDeltaZero : p.toastDelta(delta);
+    const delta = afterPct===null || beforePct===null ? null : Math.round((afterPct-beforePct)*10)/10;
+    const deltaMsg = delta === null ? p.toastDeltaUnknown : delta === 0 ? p.toastDeltaZero : p.toastDelta(delta);
     showToast(added ? p.toastAdded(shortName, deltaMsg) : p.toastRemoved(shortName, deltaMsg));
 
     updateCoverage();
@@ -554,6 +546,7 @@
   }
 
   function updateModel() {
+    if (planning) planning.clearResult();
     Object.keys(weights).forEach((key) => {
       const val = Number($(`w-${key}`).value);
       weights[key] = val;
@@ -562,6 +555,7 @@
     renderPriorityList();
     renderMarkers();
     renderPlacesGallery();
+    if (planning) planning.refresh();
     if (selectedId) selectZone(selectedId, { animate: false, fly: false });
   }
 
@@ -571,6 +565,7 @@
   });
 
   $('reset-btn').addEventListener('click', () => {
+    if (planning) planning.clearResult();
     const removedCount = simulated.size;
     [...simulated].forEach((id) => {
       map.removeLayer(virtualMarkers.get(id));
@@ -618,11 +613,10 @@
     lastSearchResult = res;
     const p = t().planner;
     const nearest = nearestStationInfo(res.lat, res.lng, false);
-    const distKm = (nearest.distance / 1000).toFixed(2);
-    const isCovered = nearest.distance <= 2000;
-    const windTo = (wind.direction + 180) % 360;
-    const alignment = 1 - angularDifference(bearing(INDUSTRIAL_CORE, [res.lat, res.lng]), windTo) / 180;
-    const nearestName = nearest.station.isVirtual
+    const distKm = kmText(nearest.distance);
+    const isCovered = nearest.distance <= radius();
+    const {toward:windTo, alignment} = windRelationAt(res.lat,res.lng);
+    const nearestName = !nearest.station ? "—" : nearest.station.isVirtual
       ? `${p.tooltipSim}: ${zoneText(nearest.station.id).short}`
       : stationText(nearest.station.id).name;
 
@@ -630,14 +624,14 @@
     verdict.hidden = false;
     verdict.innerHTML = `
       <div class="verdict-head">
-        <span class="verdict-title">${res.label}</span>
+        <span class="verdict-title">${String(res.label).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</span>
         <button type="button" class="verdict-close" id="verdict-close-btn" aria-label="${p.searchClose}">×</button>
       </div>
       <span class="verdict-pill ${isCovered ? 'covered' : 'gap'}">${isCovered ? p.searchCovered : p.searchGap}</span>
       <p class="verdict-facts">
-        <strong>${p.searchDistance}:</strong> ${distKm} km<br>
+        <strong>${p.searchDistance}:</strong> ${distKm}<br>
         <strong>${p.searchStation}:</strong> ${nearestName}<br>
-        <strong>${p.searchWind}:</strong> ${alignment >= 0.65 ? p.downwind : p.crosswind} (${windTo}°)
+        <strong>${p.searchWind}:</strong> ${alignment===null?'—':alignment >= 0.65 ? p.downwind : p.crosswind} (${windTo}°) · ${windDescription()}
       </p>
       <p class="verdict-honesty">${p.searchHonesty}</p>`;
     $('verdict-close-btn').addEventListener('click', clearSearchPin);
@@ -651,14 +645,16 @@
       zIndexOffset: 700
     }).addTo(map).bindTooltip(label, { direction: 'top', offset: [0, -10] });
     searchRing = L.circle([lat, lng], {
-      radius: 2000,
+      radius: radius(),
       color: pinColor,
       weight: 2,
       dashArray: '6 6',
       fillColor: pinColor,
       fillOpacity: 0.08
     }).addTo(map);
-    map.flyTo([lat, lng], 14, { duration: prefersReducedMotion() ? 0 : 0.85 });
+    map.stop();
+    map.invalidateSize({pan:false});
+    map.setView([lat, lng], 14, {animate:false});
     showSearchVerdict({ lat, lng, label });
   }
 
@@ -679,7 +675,7 @@
         items.push({ type: 'zone', id: z.id, label: zoneText(z.id).name, tag: t().planner.unmonitored });
       }
     });
-    EXISTING_STATIONS.forEach((s) => {
+    (planning ? planning.inventory() : EXISTING_STATIONS).forEach((s) => {
       const en = I18N.en.stations[s.id];
       const bn = I18N.bn.stations[s.id];
       const hay = `${en.name} ${bn.name} ${s.id}`.toLowerCase();
@@ -708,7 +704,7 @@
           $('location-search-input').value = zoneText(btn.dataset.id).short;
           selectZone(btn.dataset.id, { animate: true, fly: true });
         } else {
-          const st = EXISTING_STATIONS.find((s) => s.id === btn.dataset.id);
+          const st = (planning ? planning.inventory() : EXISTING_STATIONS).find((s) => s.id === btn.dataset.id);
           $('location-search-input').value = stationText(st.id).name;
           dropCustomPin(st.lat, st.lng, stationText(st.id).name);
         }
@@ -738,7 +734,7 @@
     }
 
     // 2. Check existing stations
-    const matchedStation = EXISTING_STATIONS.find((s) => {
+    const matchedStation = (planning ? planning.inventory() : EXISTING_STATIONS).find((s) => {
       const en = I18N.en.stations[s.id];
       const bn = I18N.bn.stations[s.id];
       return `${en.name} ${bn.name} ${s.id}`.toLowerCase().includes(lower);
@@ -755,7 +751,7 @@
     try {
       const searchQ = encodeURIComponent(`${q}, Haldia, West Bengal`);
       const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&viewbox=87.98,22.14,88.22,21.97&bounded=1&q=${searchQ}`;
-      const res = await fetch(url);
+      const res = await fetch(url, {signal:AbortSignal.timeout(10000)});
       if (!res.ok) throw new Error('Search unavailable');
       const data = await res.json();
       if (!data.length) {
@@ -800,7 +796,7 @@
       const zt = zoneText(zone.id);
       const media = ZONE_MEDIA[zone.id];
       const tier = tierFor(score, simulated.has(zone.id));
-      const dist = (nearestDistance(zone) / 1000).toFixed(1);
+      const dist = kmText(nearestDistance(zone),1);
       return `
         <button type="button" class="place-card" data-open-place="${zone.id}">
           <div class="place-photo">
@@ -812,8 +808,8 @@
             <h3>${zt.short}</h3>
             <p class="place-tagline">${zt.tagline}</p>
             <div class="place-meta-row">
-              <span>${pl.nearestLabel}: <strong>${dist} km</strong></span>
-              <span class="place-score-num" data-tier="${tier.key}">${score}/100</span>
+              <span>${pl.nearestLabel}: <strong>${dist}</strong></span>
+              <span class="place-score-num" data-tier="${tier.key}">${score ?? '—'}/100</span>
             </div>
           </div>
         </button>`;
@@ -831,7 +827,7 @@
           <div class="station-card-body">
             <span class="station-card-type">${st.type}</span>
             <h3>${st.name}</h3>
-            <span class="station-card-rad">${pl.radiusLabel}: ${(station.radius / 1000).toFixed(1)} km</span>
+            <span class="station-card-rad">${pl.radiusLabel}: ${kmText(radius(),1)}</span>
           </div>
         </article>`;
     }).join('');
@@ -854,13 +850,13 @@
         <span class="photo-badge">${media.isExact ? pl.exactBadge : pl.repBadge}</span>
       </div>
       <div class="modal-body">
-        <span class="tier-chip" data-tier="${tier.key}">${tier.label} · ${score}/100</span>
+        <span class="tier-chip" data-tier="${tier.key}">${tier.label} · ${score ?? '—'}/100</span>
         <h2 id="place-modal-title">${zt.name}</h2>
         <p class="modal-story-text">${zt.story}</p>
         <div class="modal-facts">
-          <div class="modal-fact"><span>${pl.nearestLabel}</span><strong>${(nearestDistance(zone) / 1000).toFixed(2)} km</strong></div>
-          <div class="modal-fact"><span>${pl.popLabel}</span><strong>${zone.estimatedPopulation.toLocaleString(locale)}</strong></div>
-          <div class="modal-fact"><span>${pl.modalWind}</span><strong>${alignment >= 0.65 ? t().planner.downwind : t().planner.crosswind} · ${windTo}°</strong></div>
+          <div class="modal-fact"><span>${pl.nearestLabel}</span><strong>${kmText(nearestDistance(zone))}</strong></div>
+          <div class="modal-fact"><span>${pl.popLabel}</span><strong>${populationText(zone,locale)}</strong></div>
+          <div class="modal-fact"><span>${pl.modalWind}</span><strong>${alignment===null?'—':alignment >= 0.65 ? t().planner.downwind : t().planner.crosswind} · ${windTo}° · ${windDescription()}</strong></div>
           <div class="modal-fact"><span>${pl.modalLand}</span><strong>${zt.landUse}</strong></div>
         </div>
         <ul class="landmark-chips">${zt.landmarks.map((l) => `<li>${l}</li>`).join('')}</ul>
@@ -902,8 +898,9 @@
     const badge = $('wind-badge');
     const c = t().cover;
     const windTo = (wind.direction + 180) % 360;
-    badge.classList.toggle('is-live', windLoaded && windIsLive);
-    badge.classList.toggle('is-fallback', windLoaded && !windIsLive);
+    const status=windDisplayStatus();
+    badge.classList.toggle('is-live', windLoaded && status==='modelled');
+    badge.classList.toggle('is-fallback', windLoaded && status!=='modelled');
     const arrow = badge.querySelector('.wind-arrow');
     if (arrow) arrow.style.transform = `rotate(${windTo}deg)`;
     const label = badge.querySelector('.wind-label');
@@ -911,28 +908,43 @@
       label.textContent = c.liveWindLoading;
       return;
     }
-    const prefix = windIsLive ? c.liveWindPrefix : c.fallbackWindPrefix;
-    label.textContent = `${prefix} ${wind.speed} km/h · ${compass(wind.direction)}`;
-    badge.title = `${prefix}: ${c.from} ${wind.direction}° ${compass(wind.direction)} → ${c.toward} ${windTo}° ${compass(windTo)}`;
+    const prefix = c.windStatus[status];
+    label.textContent = `${prefix} · ${wind.speed} km/h · ${c.from} ${compass(wind.direction)}`;
+    badge.title = `${windDescription()} · ${c.toward} ${windTo}° ${compass(windTo)}`;
+  }
+
+  function windDisplayStatus() {
+    if (!windIsLive || windAt===null) return 'assumed';
+    const status=A.weatherStatus({time:windAt/1000,wind_speed_10m:wind.speed,wind_direction_10m:wind.direction}).status;
+    return status==='unavailable'?'stale':status;
+  }
+  function windDescription() {
+    const c=t().cover, status=windDisplayStatus();
+    const time=windAt===null?'':new Intl.DateTimeFormat(currentLang==='bn'?'bn-IN':'en-IN',{
+      timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}).format(windAt)+' IST';
+    return [c.windStatus[status],`${wind.speed} km/h · ${c.from} ${wind.direction}°`,time].filter(Boolean).join(' · ');
   }
 
   async function loadWind() {
     try {
-      const response = await fetch('https://api.open-meteo.com/v1/forecast?latitude=22.0630&longitude=88.1050&current=wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh');
+      const response = await fetch('https://api.open-meteo.com/v1/forecast?latitude=22.0630&longitude=88.1050&current=wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh&timeformat=unixtime', {signal:AbortSignal.timeout(10000)});
       if (!response.ok) throw new Error('Wind unavailable');
-      const current = (await response.json()).current;
-      wind = { speed: Math.round(current.wind_speed_10m), direction: Math.round(current.wind_direction_10m) };
+      const current = A.weatherStatus((await response.json()).current);
+      if (current.status==='unavailable') throw new Error('Invalid wind');
+      wind = {speed:current.speed,direction:current.direction};
+      windAt = current.at;
       windIsLive = true;
     } catch {
       wind = { ...WIND_FALLBACK };
       windIsLive = false;
+      windAt = null;
     }
     windLoaded = true;
     updateWindBadge();
     renderPriorityList();
     renderMarkers();
     renderPlacesGallery();
-    if (selectedId) selectZone(selectedId, { animate: false, fly: false });
+    if (selectedId) selectZone(selectedId, { animate: true, fly: false });
     if (lastSearchResult) showSearchVerdict(lastSearchResult);
   }
 
@@ -1078,6 +1090,8 @@
      ========================================================= */
   function setLanguage(lang) {
     currentLang = lang;
+    if (planning) planning.setLanguage(lang);
+    if (spatial) spatial.setLanguage(lang);
     localStorage.setItem('airtrace_lang', lang);
     document.documentElement.lang = lang;
     document.title = t().pageTitle;
@@ -1102,7 +1116,7 @@
     renderMarkers();
     renderPlacesGallery();
     renderCredits();
-    if (selectedId) selectZone(selectedId, { animate: false, fly: false });
+    if (selectedId) selectZone(selectedId, { animate: true, fly: false });
     if (lastSearchResult) showSearchVerdict(lastSearchResult);
 
     // Reset help desk greeting in new language
@@ -1147,6 +1161,8 @@
     window.scrollTo({ top: 0, behavior: 'auto' });
 
     if (route === 'planner') {
+      map.invalidateSize({pan:false});
+      if (spatial) spatial.onShow();
       setTimeout(() => map.invalidateSize(), 80);
     }
   }
@@ -1185,8 +1201,46 @@
   /* =========================================================
      Initialize App
      ========================================================= */
+  planning = AirtracePlanningUI({
+    priorityWeights: () => ({distance:weights.distance,population:weights.population,
+      activity:weights.wind,sensitivity:weights.vulnerability}),
+    quality,
+    refreshInspector: () => { if (selectedId) selectZone(selectedId); },
+    resetPriority: () => {
+      for (const [key,value] of Object.entries({distance:35,population:25,wind:20,vulnerability:20})) $('w-'+key).value=value;
+      updateModel();
+    },
+    setPriority: (key,value) => {
+      const id={distance:'distance',population:'population',activity:'wind',sensitivity:'vulnerability'}[key];
+      if (id) { $('w-'+id).value=value; updateModel(); }
+    },
+    selected: () => [...simulated],
+    layers: layers => {
+      for (const [key,visible] of Object.entries(layers))
+        map.getContainer().classList.toggle('hide-'+key,!visible);
+    },
+    inspect: id => selectZone(id, {animate:true, fly:true}),
+    apply: ids => {
+      [...simulated].filter(id=>!ids.includes(id)).forEach(toggleSensor);
+      ids.filter(id=>!simulated.has(id)).forEach(toggleSensor);
+      updateCoverage();
+    },
+    changed: () => {
+      [...simulated].forEach(toggleSensor);
+      renderStationsOnMap(); updateCoverage(); renderPriorityList(); renderMarkers(); renderPlacesGallery();
+      if (selectedId) selectZone(selectedId);
+    }
+  });
+  planning.setLanguage(currentLang);
+  spatial = AirtraceSpatialUI(map);
   setTheme(currentTheme);
   setLanguage(currentLang);
   navigate(routeFromHash(), false);
   loadWind();
+  setInterval(() => {
+    if (!windLoaded) return;
+    updateWindBadge();
+    if (selectedId) selectZone(selectedId);
+    if (lastSearchResult) showSearchVerdict(lastSearchResult);
+  },60000);
 })();

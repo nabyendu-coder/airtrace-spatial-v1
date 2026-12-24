@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="AIRTRACE Haldia is a civic decision-support atlas helping plan where to place new air-quality sensors in Haldia, West Bengal.">
-  <meta name="theme-color" content="#faf7f2">
+  <meta name="description" content="AIRTRACE is an evidence-graded spatial decision-support prototype for comparing air-quality monitoring investigation zones in Haldia, West Bengal.">
+  <meta name="theme-color" content="#111619">
   <title>AIRTRACE | Haldia — Where Should Haldia Listen Next?</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <!-- Persistent Editorial Top Navigation -->
@@ -72,7 +72,7 @@
 
   <!-- VIEW 1: FRONT COVER -->
   <section id="view-cover" class="view view-cover active" aria-label="AIRTRACE cover page">
-    <div class="cover-photo-layer" style="background-image: url('assets/hero-haldi-river.jpg')" role="img" aria-label="Sunset over the Haldi River in Haldia with distant industrial chimneys"></div>
+    <div class="cover-photo-layer" style="background-image: url('assets/atlas.svg')" aria-hidden="true"></div>
     <div class="cover-scrim"></div>
 
     <div class="cover-inner">
@@ -80,8 +80,9 @@
         <p class="eyebrow-line" data-i18n="cover.kicker">Purba Medinipur · West Bengal</p>
         <h1 class="cover-headline" data-i18n="cover.headline">Every town deserves to know what it breathes.</h1>
         <p class="cover-subheadline" data-i18n="cover.subheadline">Where should Haldia listen next?</p>
-        <p class="cover-body" data-i18n="cover.body">Where the Hooghly and Haldi rivers meet, ships unload, furnaces glow, and children walk to school under the same sky. Today, only four stations listen to the air. AIRTRACE helps communities and planners decide where the next sensors matter most.</p>
+        <p class="cover-body" data-i18n="cover.body">AIRTRACE explores monitoring coverage using an illustrative Haldia planning scenario.</p>
 
+        <p class="panel-note" data-i18n="cover.auditNote">Illustrative scenario. Locations, population proxies and land-use labels are unverified.</p>
         <div class="cover-actions">
           <a href="#/story" class="btn btn-primary" data-route="story">
             <span data-i18n="cover.ctaStory">Read the story</span>
@@ -94,19 +95,19 @@
       <div class="cover-stats">
         <div class="cover-stat">
           <strong id="cover-stat-stations">4</strong>
-          <span data-i18n="cover.statStations">Active stations today</span>
+          <span data-i18n="cover.statStations">Inventory locations</span>
         </div>
         <div class="cover-stat">
           <strong id="cover-stat-zones">6</strong>
-          <span data-i18n="cover.statZones">Unmonitored communities</span>
+          <span data-i18n="cover.statZones">Illustrative demand points</span>
         </div>
         <div class="cover-stat">
           <strong id="cover-stat-covered">—</strong>
-          <span data-i18n="cover.statCovered">Candidate pop. within 2 km</span>
+          <span data-i18n="cover.statCovered">Proxy within default radius</span>
         </div>
       </div>
 
-      <p class="cover-foot" data-i18n="cover.scrollHint">Real Haldia photography · Live weather · Honest planning data</p>
+      <p class="cover-foot" data-i18n="cover.scrollHint">Illustrative atlas · Modelled weather context · Planning assumptions</p>
     </div>
   </section>
 
@@ -116,9 +117,10 @@
       <header class="page-hero">
         <p class="eyebrow-line accent" data-i18n="story.eyebrow">The story behind AIRTRACE</p>
         <h1 class="display-title" data-i18n="story.title">A working port town deserves a clearer picture of its own sky.</h1>
-        <p class="lead-text" data-i18n="story.intro">Haldia is not just dots on a map. It is morning shifts at the dock, packed hostels near Hatiberia, busy buses through Ranichak, and quiet evenings along the Haldi riverfront.</p>
+        <p class="lead-text" data-i18n="story.intro">Haldia brings port activity, industry and residential areas together. Explore the planning scenario and its assumptions.</p>
       </header>
 
+      <p class="panel-note" data-i18n="cover.auditNote"></p>
       <article class="story-chapter">
         <div class="story-text">
           <span class="chapter-tag" data-i18n="story.ch1Tag">01 · The place</span>
@@ -126,20 +128,20 @@
           <p data-i18n="story.ch1Body">Built around India’s major river port, Haldia brings together container berths, petrochemical units, thermal corridors, residential colonies, markets, and campuses within a tight few kilometres. The wind shifts constantly off the water — carrying air differently across each pocket of town.</p>
         </div>
         <figure class="story-figure">
-          <img src="assets/story-industry.jpg" alt="Haldia Petrochemicals industrial belt" loading="lazy">
-          <figcaption data-i18n="story.ch1Caption">Haldia Petrochemicals and the working industrial belt — photo by খাঁ শুভেন্দু (CC BY-SA 4.0).</figcaption>
+          <img src="assets/atlas.svg" alt="" loading="lazy">
+          <figcaption data-i18n="story.ch1Caption">Illustrative atlas artwork, not a photograph.</figcaption>
         </figure>
       </article>
 
       <article class="story-chapter reverse">
         <div class="story-text">
           <span class="chapter-tag" data-i18n="story.ch2Tag">02 · The quiet gap</span>
-          <h2 data-i18n="story.ch2Title">Four stations cannot speak for an entire town.</h2>
+          <h2 data-i18n="story.ch2Title">A monitoring network cannot describe every neighbourhood.</h2>
           <p id="story-gap-copy"></p>
           <div class="inline-metrics">
             <div class="metric-box">
               <strong id="story-covered-pct">—</strong>
-              <span data-i18n="story.ch2StatLabel1">Within 2 km today</span>
+              <span data-i18n="story.ch2StatLabel1">Within default radius</span>
             </div>
             <div class="metric-box warning">
               <strong id="story-uncovered-pct">—</strong>
@@ -147,13 +149,13 @@
             </div>
             <div class="metric-box">
               <strong id="story-total-pop">—</strong>
-              <span data-i18n="story.ch2StatLabel3">Approximate residents in 6 zones</span>
+              <span data-i18n="story.ch2StatLabel3">Illustrative population proxy</span>
             </div>
           </div>
         </div>
         <figure class="story-figure">
-          <img src="assets/story-dock.jpg" alt="Container terminal at Haldia Dock Complex at twilight" loading="lazy">
-          <figcaption data-i18n="story.ch2Caption">Container Terminal at Haldia Dock Complex — Syama Prasad Mookerjee Port (GODL-India).</figcaption>
+          <img src="assets/atlas.svg" alt="" loading="lazy">
+          <figcaption data-i18n="story.ch2Caption">Illustrative atlas artwork, not a photograph.</figcaption>
         </figure>
       </article>
 
@@ -167,22 +169,22 @@
           <div class="factor-card">
             <span class="factor-num">01</span>
             <h3 data-i18n="story.factor1Title">Coverage gap</h3>
-            <p data-i18n="story.factor1Body">How far is this neighbourhood from the nearest working monitor? Bigger gaps deserve earlier attention.</p>
+            <p data-i18n="story.factor1Body">Distance to the nearest inventory location is a planning indicator.</p>
           </div>
           <div class="factor-card">
             <span class="factor-num">02</span>
             <h3 data-i18n="story.factor2Title">People living nearby</h3>
-            <p data-i18n="story.factor2Body">Approximate residential density — because placing a sensor where families actually live protects more people.</p>
+            <p data-i18n="story.factor2Body">The scenario uses unverified population proxies for comparison.</p>
           </div>
           <div class="factor-card">
             <span class="factor-num">03</span>
-            <h3 data-i18n="story.factor3Title">Wind direction right now</h3>
-            <p data-i18n="story.factor3Body">Using live wind over Haldia, we see which areas sit directly downwind of the industrial core.</p>
+            <h3 data-i18n="story.factor3Title">Industrial activity proxy</h3>
+            <p data-i18n="story.factor3Body">An unverified ordinal indicator used for candidate ranking.</p>
           </div>
           <div class="factor-card">
             <span class="factor-num">04</span>
-            <h3 data-i18n="story.factor4Title">Who is most vulnerable</h3>
-            <p data-i18n="story.factor4Body">Proximity to heavy industry alongside schools, student hostels, markets, and riverfront homes.</p>
+            <h3 data-i18n="story.factor4Title">Sensitivity proxy</h3>
+            <p data-i18n="story.factor4Body">An illustrative sensitivity score for local context.</p>
           </div>
         </div>
       </section>
@@ -208,11 +210,12 @@
         <p class="lead-text" data-i18n="places.subtitle">Tap any neighbourhood to read its profile, see who lives there, check today’s wind angle, and fly straight onto it in the satellite map.</p>
       </header>
 
+      <p class="panel-note" data-i18n="cover.auditNote"></p>
       <div id="places-grid" class="places-grid"></div>
 
       <section class="stations-section">
         <div class="section-head">
-          <h2 data-i18n="places.stationsTitle">The 4 active stations today</h2>
+          <h2 data-i18n="places.stationsTitle">Inventory locations</h2>
           <p data-i18n="places.stationsSubtitle">Existing WBPCB monitoring anchors across Haldia that form the starting baseline.</p>
         </div>
         <div id="stations-grid" class="stations-grid"></div>
@@ -221,7 +224,7 @@
   </section>
 
   <!-- VIEW 4: INTERACTIVE SATELLITE PLANNER -->
-  <section id="view-planner" class="view view-planner" aria-label="Interactive Haldia sensor planner" hidden>
+  <section id="view-planner" class="view view-planner" aria-label="Interactive Haldia monitoring-network planner" hidden>
     <div class="planner-grid">
       <!-- Left Controls Panel -->
       <aside class="planner-panel left-panel" aria-label="Coverage and prioritization controls">
@@ -230,6 +233,7 @@
           <button id="reset-btn" class="text-reset-btn" type="button" data-i18n="planner.resetBtn">Reset simulation</button>
         </div>
 
+        <section id="planning-controls" class="planning-controls"></section>
         <div class="kpi-pair">
           <div class="kpi-card kpi-coverage-card">
             <div class="coverage-ring" id="coverage-ring" aria-hidden="true">
@@ -238,14 +242,14 @@
               </div>
             </div>
             <div>
-              <span class="kpi-title" data-i18n="planner.popCovered">Population covered</span>
+              <span class="kpi-title" data-i18n="planner.popCovered">Proxy coverage</span>
               <span class="kpi-desc" data-i18n="planner.within2km">Within 2 km of a sensor</span>
             </div>
           </div>
 
           <div class="kpi-card kpi-sensor-card">
             <strong id="sensor-kpi">—</strong>
-            <span class="kpi-title" data-i18n="planner.activeSensors">Active + simulated sensors</span>
+            <span class="kpi-title" data-i18n="planner.activeSensors">Included + simulated sites</span>
           </div>
         </div>
 
@@ -278,6 +282,7 @@
         <div class="panel-divider"></div>
 
         <h2 class="sub-heading" data-i18n="planner.weightsHeading">What should decide priority?</h2>
+        <p class="panel-note" data-i18n="planner.weightsNote"></p>
         <div class="weights-group">
           <label class="weight-row" for="w-distance">
             <span class="weight-head">
@@ -288,21 +293,21 @@
           </label>
           <label class="weight-row" for="w-population">
             <span class="weight-head">
-              <span data-i18n="planner.wPopulation">Population exposure</span>
+              <span data-i18n="planner.wPopulation">Population proxy</span>
               <output id="val-population" for="w-population">25</output>
             </span>
             <input id="w-population" type="range" min="0" max="100" value="25">
           </label>
           <label class="weight-row" for="w-wind">
             <span class="weight-head">
-              <span data-i18n="planner.wWind">Downwind alignment</span>
+              <span data-i18n="planner.wWind">Industrial activity proxy</span>
               <output id="val-wind" for="w-wind">20</output>
             </span>
             <input id="w-wind" type="range" min="0" max="100" value="20">
           </label>
           <label class="weight-row" for="w-vulnerability">
             <span class="weight-head">
-              <span data-i18n="planner.wVulnerability">Land use &amp; vulnerability</span>
+              <span data-i18n="planner.wVulnerability">Sensitivity proxy</span>
               <output id="val-vulnerability" for="w-vulnerability">20</output>
             </span>
             <input id="w-vulnerability" type="range" min="0" max="100" value="20">
@@ -333,6 +338,7 @@
         </div>
 
         <div id="map"></div>
+        <p id="tile-status" class="tile-status" data-i18n="planner.tileOffline" hidden>Basemap unavailable · markers retain their geographic positions</p>
 
         <div class="map-legend" aria-label="Map legend">
           <div class="legend-items">
@@ -364,8 +370,8 @@
     <div class="page-container">
       <header class="page-hero">
         <p class="eyebrow-line accent" data-i18n="about.eyebrow">Transparency &amp; credits</p>
-        <h1 class="display-title" data-i18n="about.title">Built with open maps, live wind, and real Haldia photography.</h1>
-        <p class="lead-text" data-i18n="about.subtitle">Every piece of data in AIRTRACE is open and verifiable — and we are upfront about what this tool can and cannot tell you.</p>
+        <h1 class="display-title" data-i18n="about.title">Data sources and planning assumptions</h1>
+        <p class="lead-text" data-i18n="about.subtitle">The legacy inventory is unverified. Review the dataset limitations before interpreting results.</p>
       </header>
 
       <div class="section-head">
@@ -381,23 +387,24 @@
           <p data-i18n="about.source2Body">Street map tiles and free location lookup powering the Haldia search bar.</p>
         </div>
         <div class="source-card">
-          <h3 data-i18n="about.source3Title">Open-Meteo live wind</h3>
-          <p data-i18n="about.source3Body">Real-time 10 m wind speed and direction over Haldia (22.063° N, 88.105° E), with automatic offline fallback (14 km/h, 215° SW).</p>
+          <h3 data-i18n="about.source3Title">Open-Meteo modelled wind</h3>
+          <p data-i18n="about.source3Body">Modelled wind with a timestamp. Stale or assumed values are labelled.</p>
         </div>
         <div class="source-card">
-          <h3 data-i18n="about.source4Title">WBPCB station anchors</h3>
-          <p data-i18n="about.source4Body">Existing continuous (CAAQMS) and manual monitoring stations across Haldia used as the baseline network.</p>
+          <h3 data-i18n="about.source4Title">Legacy station inventory</h3>
+          <p data-i18n="about.source4Body">Four inherited coordinates without verified source or operational status.</p>
         </div>
       </div>
+      <p><a href="https://www.wbpcb.gov.in/files/We-07-2025-07-48-23SA_EI_CC_Haldia_WBPCB_2025.pdf" data-i18n="about.reportLink">WBPCB study, Table 3.1</a></p>
 
       <aside class="honesty-callout compact">
         <h2 data-i18n="about.limitsTitle">Honest limitations</h2>
-        <p data-i18n="about.limitsBody">AIRTRACE is a decision-support planner, not a real-time pollution meter. Priority scores reflect relative monitoring value based on spatial gaps, approximate population proxies, live wind alignment, and local sensitivity — never measured AQI or health exposure estimates.</p>
+        <p data-i18n="about.limitsBody">Priority scores use distance and unverified population, industrial activity and sensitivity proxies. Wind is context only. Results describe geometric coverage of six illustrative points.</p>
       </aside>
 
       <div class="section-head credits-head">
-        <h2 data-i18n="about.photosTitle">Photography credits</h2>
-        <p data-i18n="about.photosSubtitle">Every photograph is stored locally from open-licensed Wikimedia Commons contributors.</p>
+        <h2 data-i18n="about.photosTitle">Illustration credits</h2>
+        <p data-i18n="about.photosSubtitle">The local atlas artwork is schematic.</p>
       </div>
       <div id="photo-credits-list" class="credits-grid"></div>
 
@@ -440,9 +447,23 @@
   <!-- Toast feedback -->
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="data.js?v=6"></script>
-  <script src="i18n.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="station-inventory.js?v=2"></script>
+  <script src="data.js?v=8"></script>
+  <script src="analysis.js?v=7"></script>
+  <script src="spatial-engine.js?v=1"></script>
+  <script src="spatial-data.js?v=1"></script>
+  <script src="spatial-ui.js?v=1"></script>
+  <script src="network-engine.js?v=1"></script>
+  <script src="comparison-lab.js?v=3"></script>
+  <script src="exact-benchmark.js?v=1"></script>
+  <script src="metadata.js?v=10"></script>
+  <script src="validation.js?v=7"></script>
+  <script src="planning-ui.js?v=13"></script>
+  <script src="i18n.js?v=7"></script>
+  <script src="copy.js?v=12"></script>
+  <script src="offline-grid.js?v=1"></script>
+  <script src="workspace-map.js?v=1"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

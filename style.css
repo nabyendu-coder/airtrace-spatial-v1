@@ -57,8 +57,8 @@
   --border-strong: #3d4a54;
 
   --ink: #f1eee8;
-  --ink-soft: #d2cec5;
-  --muted: #9aa5aa;
+  --ink-soft: #e1ded7;
+  --muted: #b1bbc0;
 
   --teal: #34d3bf;
   --teal-soft: rgba(52, 211, 191, 0.14);
@@ -2736,3 +2736,126 @@ body.on-planner .help-drawer {
     scroll-behavior: auto !important;
   }
 }
+
+.planning-controls {
+  display: grid;
+  gap: .65rem;
+  padding: .85rem;
+  margin: .75rem 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface-muted);
+  font-size: .85rem;
+  overflow-wrap: anywhere;
+}
+.planning-controls h2, .planning-controls h3, .planning-controls p { margin: 0; }
+.planning-controls label { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
+.planning-controls select, .planning-controls button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: .45rem .65rem;
+}
+.planning-controls details { padding: .35rem 0; }
+.planning-controls summary { cursor: pointer; font-weight: 650; }
+.planning-controls details label { margin: .35rem 0; }
+.planning-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.planning-controls button.recommend-btn { background: var(--teal); color: white; margin: 0; }
+.planning-controls :focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+#plan-results ol, #plan-results ul { padding-left: 1.3rem; }
+#plan-results li { margin: .35rem 0; }
+#map.hide-stations .marker-wrap.station,
+#map.hide-points .marker-wrap.high, #map.hide-points .marker-wrap.medium, #map.hide-points .marker-wrap.low,
+#map.hide-rings .station-ring, #map.hide-rings .proposal-ring,
+#map.hide-proposals .marker-wrap.virtual, #map.hide-proposals .proposal-ring { display: none !important; }
+#map .coverage-gap .marker { outline: 2px dashed #fff; outline-offset: 3px; }
+#map .coverage-covered .marker { outline: 2px solid #fff; outline-offset: 3px; }
+#map .newly-covered .marker { outline: 3px double #fff; outline-offset: 4px; }
+.tile-status {
+  position: absolute;
+  z-index: 450;
+  top: 5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 80%;
+  margin: 0;
+  padding: .45rem .75rem;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  font-size: .8rem;
+  pointer-events: none;
+}
+
+.lab-results { display: grid; gap: .65rem; min-width: 0; }
+.lab-scroll { overflow-x: auto; max-width: 100%; }
+.lab-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.lab-table th, .lab-table td { text-align: right; padding: .35rem .5rem; border-bottom: 1px solid var(--border-strong); white-space: nowrap; }
+.lab-table th:first-child { text-align: left; }
+.lab-bar { display: grid; grid-template-columns: minmax(6rem, 1fr) minmax(3rem, 2fr) 4rem; gap: .5rem; align-items: center; }
+.lab-bar meter { width: 100%; accent-color: var(--teal); }
+.lab-bar b { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Planning overlays distinguish point coverage from measured environmental surfaces. */
+#map.hide-stations .marker-wrap.station { display: none !important; }
+#map.hide-existing .station-ring, #map.hide-rings .station-ring,
+#map.hide-proposed .proposal-ring, #map.hide-rings .proposal-ring { display: none !important; }
+#map.hide-gaps .demand-gap, #map.hide-newly .demand-new,
+#map.hide-population .demand-pop, #map.hide-landUse .demand-land { display: none !important; }
+.demand-symbol { color: white; text-align: center; font: bold 14px/14px sans-serif; pointer-events: none !important; }
+.demand-label { display: inline-block; white-space: nowrap; color: #fff; background: #253c48;
+  border: 1px solid #fff; border-radius: 4px; padding: 2px 5px; font: 600 11px/1.4 sans-serif; }
+#scenario-results, .lab-results { min-width: 0; }
+#planning-controls input[type=range] { max-width: 100%; }
+#planning-controls summary:focus-visible, #planning-controls button:focus-visible,
+#planning-controls input:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+
+/* The spatial model shares the original map and panel layout. */
+.spatial-active .left-panel > :not(#spatial-workspace),
+.spatial-active #inspector-panel > :not(#spatial-inspector),
+.spatial-active .map-legend,
+.spatial-active #map .marker-wrap:not(.search),
+.spatial-active #map .demand-pop,
+.spatial-active #map .demand-land { display: none !important; }
+.spatial-legend { display: none; }
+.spatial-active .spatial-legend {
+  display: block; position: absolute; z-index: 500; bottom: 12px; left: 12px;
+  max-width: min(85%, 440px); padding: 8px 12px; margin: 0;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); color: var(--text); font-size: .78rem;
+}
+.spatial-controls, .spatial-inspector { padding: 16px; }
+.spatial-controls { padding: 0; }
+.spatial-controls select, .spatial-inspector select { max-width: 100%; }
+.spatial-inspector { overflow-wrap: anywhere; }
+.spatial-inspector h2, .spatial-inspector h3 { margin: .6rem 0; }
+.spatial-inspector dl { margin: .6rem 0; }
+.spatial-inspector dl div { display: flex; justify-content: space-between; gap: .7rem; padding: .35rem 0; border-bottom: 1px solid var(--border); }
+.spatial-inspector dd { margin: 0; font-weight: 650; }
+.spatial-site { display: block; margin: .35rem 0; width: 100%; text-align: left; }
+.spatial-recommendation { margin: .45rem 0; padding: .45rem .55rem; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-muted); }
+.spatial-recommendation p { margin: .2rem 0; color: var(--muted); font-size: .74rem; line-height: 1.4; }
+.spatial-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0; }
+.spatial-check { display: flex; align-items: center; gap: .4rem; margin: .4rem 0; }
+#spatial-presentation { width: min(42rem, calc(100vw - 2rem)); max-height: min(80vh, 48rem); overflow: auto; padding: 1.25rem; border: 1px solid var(--border-strong); border-radius: 14px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-md); }
+#spatial-presentation::backdrop { background: rgb(14 24 28 / 72%); }
+#spatial-presentation h2 { margin: 0 0 .5rem; color: var(--ink); }
+#spatial-presentation p, #spatial-presentation li, #spatial-presentation summary { color: var(--ink-soft); }
+#spatial-presentation .spatial-actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; margin-top: 1rem; }
+#spatial-presentation .spatial-actions button { min-height: 2.5rem; padding: .5rem .85rem; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface-muted); color: var(--ink); }
+#spatial-presentation .spatial-actions button:hover { border-color: var(--teal); background: var(--teal-soft); }
+#spatial-presentation :focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+.spatial-map-symbol { background: none; border: 0; font-size: 23px; text-align: center; line-height: 24px; text-shadow: 0 1px 3px #111, 1px 0 2px #111; }
+#spatial-workspace :focus-visible, #spatial-inspector :focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+
+.marker.station.verified-station::after { content: "✓"; color: white; font-size: 11px; font-weight: bold; }
+/* Shape and border distinguish marker classes alongside colour. */
+.marker.high, .ldot.high { border-radius: 2px; }
+.marker.medium, .ldot.medium { border-radius: 5px; }
+.marker.station, .ldot.station { border-radius: 2px; transform: rotate(45deg); }
+.marker.virtual, .ldot.virtual { border-style: double; border-width: 3px; }
+
+.reference-grid-label { font: 600 10px/1.3 sans-serif; color: #35474e; background: #e7edef; border-radius: 3px; padding: 1px 3px; white-space: nowrap; }

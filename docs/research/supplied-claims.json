@@ -1,0 +1,3250 @@
+{
+  "note": "Line-level triage. Labels in the supplied report are untrusted. Primary verification requires the review register.",
+  "claims": [
+    {
+      "line": 1,
+      "section": "A. Executive Summary",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "## A. Executive Summary"
+    },
+    {
+      "line": 3,
+      "section": "A. Executive Summary",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Core Finding on the Research Problem:** Peer-reviewed evidence from Yadav et al. (2023) confirms that Haldia’s historical regulatory monitoring network (`Bhawanipur`, `Bhunia Raichak`, `Supermarket`, and `WBIIDC`) was concentrated along the industrial belt, leaving rapidly urbanizing residential wards unrepresented through 2019 `[Historical fact]`. However, for a 2026 deployment, this claim must be qualified: West Bengal Pollution Control Board (WBPCB) subsequently commissioned a continuous regulatory station (CAAQMS) at **Priyambada Housing Estate** and a state-owned calibrated particulate sensor tier (`aqmsdata.wbpcb.gov.in`, `dxaqms-*`) that includes residential/institutional sites in Durgachak New Colony and Khudiram Nagar `[Verified fact]`."
+    },
+    {
+      "line": 4,
+      "section": "A. Executive Summary",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Defensible Prototype Framing:** Rather than claiming Haldia has zero residential monitoring, AIRTRACE should be positioned as a **network-level spatial coverage diagnostic and candidate site-prioritization tool** that reconciles Haldia’s fragmented monitoring tiers (1 regulatory CAAQMS, 4 historical manual NAMP sites, 4 municipal WBPCB particulate sensors, and private/port compliance monitors) against dasymetric residential population and sensitive-receptor distributions `[Proposed methodology]`."
+    },
+    {
+      "line": 5,
+      "section": "A. Executive Summary",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Recommended Technical Stack:**"
+    },
+    {
+      "line": 6,
+      "section": "A. Executive Summary",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Boundary & CRS:** Haldia Municipality administrative boundary (~109 $\\text{km}^2$, 29 current wards harmonized with 26 Census 2011 wards) plus a 2 km peri-urban buffer, computed in **WGS 84 / UTM Zone 45N (`EPSG:32645`)** `[Verified fact]`."
+    },
+    {
+      "line": 7,
+      "section": "A. Executive Summary",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Population & Land Use:** **WorldPop 100 m Constrained UN-Adjusted (2020)** as primary population surface (fallback: Census 2011 ward PCA + GHSL `GHS-POP R2023A`), combined with **ESA WorldCover 10 m (`v200`)** and **OpenStreetMap (OSM)** residential, industrial, road, school, and hospital layers `[Proposed methodology]`."
+    },
+    {
+      "line": 8,
+      "section": "A. Executive Summary",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Optimization & Validation:** **Maximal Covering Location Problem (MCLP)** solved via greedy marginal gain (benchmarked against exact MILP) with an adjustable neighborhood-scale planning radius ($R \\in [1.0, 3.0]\\text{ km}$, illustrative default $2.0\\text{ km}$), validated via Monte Carlo baselines, radius/weight sensitivity sweeps, and leave-one-out station holdout tests `[Proposed methodology]`."
+    },
+    {
+      "line": 9,
+      "section": "A. Executive Summary",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Exclusions:** Exclude instantaneous wind direction and Sentinel-5P $\\text{NO}_2$ ($3.5 \\times 5.5\\text{ km}$ column pixels) from the MVP objective function `[Proposed methodology]`."
+    },
+    {
+      "line": 11,
+      "section": "A. Executive Summary",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "---"
+    },
+    {
+      "line": 13,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "## B. Verified Research Problem Statement"
+    },
+    {
+      "line": 15,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "### 1. Primary Source Verification (Task 1)"
+    },
+    {
+      "line": 17,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| Attribute | Verified Record | Status |"
+    },
+    {
+      "line": 18,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| :--- | :--- | :--- |"
+    },
+    {
+      "line": 19,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **Title** | *Understanding Responses of Atmospheric Pollution and its Variability to Contradicting Nexus of Urbanization–Industrial Emission Control in Haldia, an Industrial City of West Bengal* | `[Verified fact]` |"
+    },
+    {
+      "line": 20,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **Authors** | Naval Kishor Yadav, Shreyashi S. Mitra, Abhisek Santra, Amiya Kumar Samanta | `[Verified fact]` |"
+    },
+    {
+      "line": 21,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **Journal & Issue** | *Journal of the Indian Society of Remote Sensing*, Vol. 51, Issue 3, pp. 625–646 | `[Verified fact]` |"
+    },
+    {
+      "line": 22,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **Publication Date** | January 7, 2023 (online) | `[Verified fact]` |"
+    },
+    {
+      "line": 23,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **DOI & URLs** | `10.1007/s12524-022-01649-x` (`[https://doi.org/10.1007/s12524-022-01649-x](https://doi.org/10.1007/s12524-022-01649-x)`); Full Text: `[https://pmc.ncbi.nlm.nih.gov/articles/PMC9825091/](https://pmc.ncbi.nlm.nih.gov/articles/PMC9825091/)` | `[Verified fact]` |"
+    },
+    {
+      "line": 25,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "### 2. Extracted Findings & Methodological Details"
+    },
+    {
+      "line": 27,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Exact Research Objectives (Introduction, PMC9825091):** The authors define three objectives:"
+    },
+    {
+      "line": 28,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "1. *\"to generate a low-cost handheld equipment-based database of 5 other monitoring stations (treated as unlisted) in urban areas where land conversion has been maximum\"* `[Verified fact]`;"
+    },
+    {
+      "line": 29,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "2. *\"to understand the pattern of spatio-temporal distribution of...\"* air pollutants and land-cover transitions `[Verified fact]`; and"
+    },
+    {
+      "line": 30,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "3. *\"to discern the spatio-temporal variability of pollutant distribution...\"* across Haldia’s urban-industrial gradient `[Verified fact]`."
+    },
+    {
+      "line": 31,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Study Period:**"
+    },
+    {
+      "line": 32,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* Regulatory archival series: **2011, 2015, and 2019** (specifically excluding **2020–2022** *\"to avoid the effect of the lockdown (COVID-19) on air quality\"*), evaluating decadal trends across **2010–2019** and NAQI trajectories across **2015–2019** `[Historical fact]`."
+    },
+    {
+      "line": 33,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* Handheld urban campaign: **309 days** of daily averaged measurements at the 5 unlisted urban sites `[Historical fact]`. Exact calendar dates of the 309-day campaign are `[Unavailable data]` in the retrieved text."
+    },
+    {
+      "line": 34,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Existing (\"Listed\") vs. Additional (\"Unlisted\") Locations:**"
+    },
+    {
+      "line": 35,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **4 Listed Government Stations:** `Bhawanipur`, `Bhunia Raichak`, `Supermarket`, and `WBIIDC`. The paper explicitly states that *\"all 4 govt. monitored stations have been treated as listed stations and represent the industrial belt of Haldia\"* (noting elsewhere that *\"Only one listed station located at Debhog...\"* / industrial zone) `[Historical fact]`."
+    },
+    {
+      "line": 36,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **5 Unlisted Urban Stations:** Selected in residential/urbanizing zones experiencing maximum land conversion, subject to *\"Reachability to the stations for daily access to data collection\"* `[Historical fact]`. Exact street names and coordinates of the 5 unlisted points are `[Unavailable data]` in the retrieved plain-text sections (shown graphically in Fig. 1 of the article)."
+    },
+    {
+      "line": 37,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Sampling & Geospatial Methods:** Daily concentrations and CPCB National Air Quality Index (NAQI) sub-indices from WBPCB for the 4 listed sites (`2011, 2015, 2019`), paired with 309-day handheld sensor daily averages at the 5 unlisted sites, Inverse Distance Weighting (IDW) spatial interpolation (`2015` and `2019`), Landsat 5/8 NDVI and Land Surface Temperature (`LST`) retrieval, and $R^2$ / RMSE error assessment `[Historical fact]`."
+    },
+    {
+      "line": 38,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Pollutants Investigated:** Criteria pollutants **$\\text{PM}_{10}$**, **$\\text{SO}_2$**, and **$\\text{NO}_2$**, plus composite NAQI `[Historical fact]`."
+    },
+    {
+      "line": 39,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Findings on Spatial Variation, Residential Representation & Network Density:**"
+    },
+    {
+      "line": 40,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* While industrial point-source controls kept concentrations moderated near some listed industrial stations, *\"rapid urbanization in non-industrial areas have been causing elevated concentration level in $\\text{NO}_2$, $\\text{SO}_2$, and $\\text{PM}_{10}$ during 2010–2019\"* `[Historical fact]`."
+    },
+    {
+      "line": 41,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* Satellite classification showed vegetation loss *\"to make way for further development of the residential area\"*, with localized thermal/pollution hotspots near `Manjushree` and `Durgachak` `[Historical fact]`."
+    },
+    {
+      "line": 42,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* In the Conclusion, the authors explicitly call for expanding the *\"network of monitoring stations to capture local variations in pollutant concentrations for a better understanding of atmospheric health\"* `[Verified fact]`."
+    },
+    {
+      "line": 43,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Limitations & What the Paper Does NOT Establish:**"
+    },
+    {
+      "line": 44,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Temporal cutoff:** Ends in **2019** (excludes 2020–2022) and predates WBPCB’s post-2021 sensor network (`dxaqms-*`) and recent CAAQMS data `[Historical fact]`."
+    },
+    {
+      "line": 45,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Instrument disparity:** Compares regulatory NAMP data against uncalibrated low-cost handheld readings (`309 days`) without reference co-location `[Historical fact]`."
+    },
+    {
+      "line": 46,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "inference",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Interpolation artifacts:** Uses deterministic IDW across only 9 total points over ~102 $\\text{km}^2$, which cannot capture aerodynamic dispersion or plume chemistry `[Research inference]`."
+    },
+    {
+      "line": 47,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **What it does NOT establish:** It does **not** establish post-2023 residential air-quality exposure, does **not** validate a 2 km buffer radius, and does **not** formulate a mathematical site-selection model `[Verified fact]`."
+    },
+    {
+      "line": 49,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "### 3. Faithfully Qualified Problem Statement for AIRTRACE"
+    },
+    {
+      "line": 51,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "> **Verified Problem Statement:** Historical peer-reviewed analysis of Haldia (Yadav et al., 2023) demonstrates that the city’s legacy 4-station NAMP network (`Bhawanipur`, `Bhunia Raichak`, `Supermarket`, `WBIIDC`) was concentrated along the industrial corridor and left rapidly urbanizing residential wards under-characterized through 2019 `[Historical fact]`. Although WBPCB has since added a regulatory CAAQMS at `Priyambada Housing Estate` and four municipal particulate sensors (`dxaqms-*`), Haldia’s monitoring infrastructure remains spatially uneven across its ~109 $\\text{km}^2$ municipal footprint `[Verified fact]`. AIRTRACE addresses how to systematically identify residential and sensitive-receptor areas outside the nominal neighborhood-scale coverage of existing regulatory monitors and prioritize candidate locations for further field investigation `[Proposed methodology]`."
+    },
+    {
+      "line": 53,
+      "section": "B. Verified Research Problem Statement",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "---"
+    },
+    {
+      "line": 55,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "## C. Verified Haldia Station Inventory"
+    },
+    {
+      "line": 57,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "### 1. Cross-Checked Station Master Table (Task 2)"
+    },
+    {
+      "line": 59,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "*Note on Coordinates:* Per strict source-first verification rules, exact WGS84 decimal coordinates are marked `[Unavailable data]` where primary regulatory tables do not publish plain-text latitude/longitude strings; they must be retrieved directly from CPCB’s `airquality.cpcb.gov.in` station metadata API or WBPCB’s GIS layer rather than approximated."
+    },
+    {
+      "line": 61,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| Official Station Name | Alternative / Feed ID | Lat / Lon | Monitoring Type | Pollutants | Operating Period & Latest Evidence | Current Status | Confidence | Primary / Official Source & Location |"
+    },
+    {
+      "line": 62,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |"
+    },
+    {
+      "line": 63,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **Priyambada Housing Estate, Haldia - WBPCB** | Haldia CAAQMS (PIN 721602 / 721607) | `[Unavailable data]` (Khanjanchak / Durgachak, Haldia) | Regulatory Continuous (CAAQMS) | $\\text{PM}_{2.5}, \\text{PM}_{10}, \\text{SO}_2, \\text{NO}_2, \\text{CO}, \\text{O}_3, \\text{NH}_3$ | Active through **Dec 2026** (CPCB National AQI bulletins Nov 2024, Nov 2025, Dec 2026) | **Active** (`[Verified fact]`) | **High** | CPCB AQI Bulletin / NITI Aayog (`niti.gov.in/node/1508`); VeriWell/CPCB PRANA (`Dec 5, 2026`) |"
+    },
+    {
+      "line": 64,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **Supermarket (Durgachak), Haldia** | Haldia NAMP – Supermarket | `[Unavailable data]` (Durgachak commercial/industrial zone) | Manual NAMP (WBPCB / CPCB) | $\\text{PM}_{10}, \\text{SO}_2, \\text{NO}_2$ | Documented **2003–2019** (Kolkata/Haldia Dev. Plan; Yadav et al. 2023) | `[Current status not verified]` | **High** (historical) | Yadav et al. (2023), *Study Area*, p. 628 (`PMC9825091`); WBPCB NAMP records |"
+    },
+    {
+      "line": 65,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **WBIIDC Building, Haldia** | Haldia NAMP – WBIIDC | `[Unavailable data]` (WBIIDC Industrial Complex) | Manual NAMP (WBPCB / CPCB) | $\\text{PM}_{10}, \\text{SO}_2, \\text{NO}_2$ | Documented **2003–2019** (Yadav et al. 2023) | `[Current status not verified]` | **High** (historical) | Yadav et al. (2023), *Study Area*, p. 628 (`PMC9825091`) |"
+    },
+    {
+      "line": 66,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **Bhawanipur, Haldia** | Haldia NAMP – Bhawanipur | `[Unavailable data]` (Industrial belt, Haldia) | Manual NAMP (WBPCB / CPCB) | $\\text{PM}_{10}, \\text{SO}_2, \\text{NO}_2$ | Documented **2011, 2015, 2019** (Yadav et al. 2023) | `[Current status not verified]` | **High** (historical) | Yadav et al. (2023), *Study Area*, p. 628 (`PMC9825091`) |"
+    },
+    {
+      "line": 67,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **Bhunia Raichak, Haldia** | Haldia NAMP – Bhunia Raichak (Debhog area) | `[Unavailable data]` (Industrial belt, Haldia) | Manual NAMP (WBPCB / CPCB) | $\\text{PM}_{10}, \\text{SO}_2, \\text{NO}_2$ | Documented **2011, 2015, 2019** (Yadav et al. 2023) | `[Current status not verified]` | **High** (historical) | Yadav et al. (2023), *Study Area*, p. 628 (`PMC9825091`) |"
+    },
+    {
+      "line": 68,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **Haldia PCB Office** | `dxaqms-115` / WAQI `567130` | `[Unavailable data]` (WBPCB RO, Haldia 721607) | WBPCB Calibrated Optical Sensor | $\\text{PM}_{2.5}, \\text{PM}_{10}$ (+ Temp, RH) | Deployed post-2021; streaming **Dec 2026** | **Active** (`[Verified fact]`) | **High** | WBPCB Portal (`aqmsdata.wbpcb.gov.in`); WAQI feed `dxaqms-115` |"
+    },
+    {
+      "line": 69,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **Durgachawk Police Station** | `dxaqms-111` / WAQI `567046` | `[Unavailable data]` (Durgachak New Colony, 721602) | WBPCB Calibrated Optical Sensor | $\\text{PM}_{2.5}, \\text{PM}_{10}$ | Deployed post-2021; streaming **Dec 2026** | **Active** (`[Verified fact]`) | **High** | WBPCB Portal (`aqmsdata.wbpcb.gov.in`); WAQI feed `dxaqms-111` |"
+    },
+    {
+      "line": 70,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **Haldia Police Station** | `dxaqms-112` / WAQI `567133` | `[Unavailable data]` (Haldia Dock Complex, 721606) | WBPCB Calibrated Optical Sensor | $\\text{PM}_{2.5}, \\text{PM}_{10}$ | Deployed post-2021; active **Dec 2026** (intermittent) | **Active** (`[Verified fact]`) | **High** | WBPCB Portal (`aqmsdata.wbpcb.gov.in`); WAQI feed `dxaqms-112` |"
+    },
+    {
+      "line": 71,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **Haldia Government College** | `dxaqms-107` | `[Unavailable data]` (Khudiram Nagar, Haldia 721607) | WBPCB Calibrated Optical Sensor | $\\text{PM}_{2.5}, \\text{PM}_{10}$ | Deployed post-2021; streaming **Dec 2026** | **Active** (`[Verified fact]`) | **High** | WBPCB Portal (`aqmsdata.wbpcb.gov.in`); WAQI feed `dxaqms-107` |"
+    },
+    {
+      "line": 72,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **SMPK–HDC 4 Port Stations** | (1) 3rd Oil Jetty, (2) Marine House, (3) Elec. Maint. Office Township, (4) Chiranjibpur Op. Bldg. | `[Unavailable data]` (Port & Dock Township) | Statutory Port Compliance (Quarterly Manual) | All 12 NAAQS-2009 parameters | Verified active **Oct–Dec 2025** (Report dated Jan 10, 2026) | **Active (Quarterly)** (`[Verified fact]`) | **High** | SMPK Haldia Dock Complex Post-Monsoon Report (`smportkolkata.shipping.gov.in`, Table 1) |"
+    },
+    {
+      "line": 73,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **HPL On-Site & 10 km Buffer AAQMS** | Gate No. 1, South Control Room (`AAQMS-3`), PP Warehouse (`AAQMS-4`) | `[Unavailable data]` (HPL Complex & 10 km radius) | Industrial EC Compliance (NABL Lab) | 12 NAAQS parameters | Verified active **Oct 1, 2025 – Mar 31, 2026** | **Active (Compliance)** (`[Verified fact]`) | **High** | HPL Half-Yearly Env. Data Generation Report (`[haldiapetrochemicals.com/.../compliance-pdf-74.pdf](https://haldiapetrochemicals.com/.../compliance-pdf-74.pdf)`, p. 2) |"
+    },
+    {
+      "line": 74,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **IOCL Haldia Refinery AAQMS & Mobile Van** | Plant Periphery + Mobile Van (Feb 2024) | `[Unavailable data]` (Refinery Complex) | Industrial EC Compliance + Joint WBPCB Van | $\\text{PM}_{10}, \\text{PM}_{2.5}, \\text{SO}_2, \\text{NO}_x$ | Verified active **Oct 2025 – Mar 2026** (dated June 18, 2026) | **Active (Compliance)** (`[Verified fact]`) | **High** | IOCL Haldia Refinery EC Compliance Report (`[iocl.com/Talktous/PDF/ECCompliance18062026.pdf](https://iocl.com/Talktous/PDF/ECCompliance18062026.pdf)`) |"
+    },
+    {
+      "line": 75,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **Haldia Energy Ltd. (HEL) AAQMS** | HEL Plant AAQMS | `[Unavailable data]` (HEL Plant Site) | Industrial EC Compliance | $\\text{PM}_{10}, \\text{PM}_{2.5}, \\text{SO}_2, \\text{NO}_x$ | Verified active **Oct 2024 – Mar 2025** | `[Current status not verified]` | **Medium** | HEL EC Compliance Report (`haldiaenergy.co.in`, Annexure-VI) |"
+    },
+    {
+      "line": 76,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **MCC PTA India Corp., Haldia - WBPCB** | MCPI Industrial Feed | `[Unavailable data]` (Industrial Zone) | Industrial / WBPCB-linked Feed | $\\text{PM}_{2.5}$ | Listed Dec 2026 with null readings (`--`) | `[Current status not verified]` | **Low** | Hawanama Aggregator (`hawanama.org/city/haldia/`, Dec 2026) |"
+    },
+    {
+      "line": 78,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "### 2. Jurisdictional Exclusions & Prototype Baseline Selection"
+    },
+    {
+      "line": 80,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Mandatory Geographic Exclusions (Aggregator Artifacts):** Commercial air-quality aggregators (IQAir, Hawanama) assign two external WBPCB sensors to \"Haldia\" by proximity `[Verified fact]`:"
+    },
+    {
+      "line": 81,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "1. **Sagar Mahavidyalaya** (`Harinbari, Sagar Island, South 24 Parganas`) — located across the Hooghly estuary outside Purba Medinipur `[Verified fact]`."
+    },
+    {
+      "line": 82,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "2. **Paranchak Sikshaniketan (H.S.) (`dxaqms-106`)** — located in **Sutahata block** outside Haldia Municipality `[Verified fact]`."
+    },
+    {
+      "line": 83,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "Both **must be excluded** from Haldia Municipality’s baseline network (though `dxaqms-106` can serve as a peri-urban boundary station if a 2–5 km buffer domain is analyzed)."
+    },
+    {
+      "line": 84,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Legitimate Baseline Network Tiers for AIRTRACE:**"
+    },
+    {
+      "line": 85,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Strict Regulatory Baseline ($N = 1$):** `Priyambada Housing Estate` CAAQMS (the sole continuous multi-pollutant regulatory station reporting to CPCB in Haldia) `[Verified fact]`."
+    },
+    {
+      "line": 86,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Expanded Public Multi-Tier Baseline ($N = 5$):** `Priyambada Housing Estate` CAAQMS + the 4 verified municipal WBPCB particulate sensors (`Haldia PCB Office dxaqms-115`, `Durgachawk Police Station dxaqms-111`, `Haldia Police Station dxaqms-112`, `Haldia Government College dxaqms-107`) `[Verified fact]`. Running AIRTRACE under both $N=1$ (regulatory reference) and $N=5$ (regulatory + state sensor tier) provides transparent, apples-to-apples decision support."
+    },
+    {
+      "line": 88,
+      "section": "C. Verified Haldia Station Inventory",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "---"
+    },
+    {
+      "line": 90,
+      "section": "D. WBPCB Haldia Activity & 2025/2026 Regulatory Context (Task 3)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "## D. WBPCB Haldia Activity & 2025/2026 Regulatory Context (Task 3)"
+    },
+    {
+      "line": 92,
+      "section": "D. WBPCB Haldia Activity & 2025/2026 Regulatory Context (Task 3)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Direct WBPCB 2025 Standalone Report / Tender Status:** Standalone WBPCB-authored 2025 PDF reports or tender notices on `wbpcb.gov.in` / `wbtenders.gov.in` are behind dynamic portal interfaces and are `[Unavailable data]` in full text via open search."
+    },
+    {
+      "line": 93,
+      "section": "D. WBPCB Haldia Activity & 2025/2026 Regulatory Context (Task 3)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Verified Official WBPCB-Governed 2025–2026 Monitoring Frameworks:**"
+    },
+    {
+      "line": 94,
+      "section": "D. WBPCB Haldia Activity & 2025/2026 Regulatory Context (Task 3)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "1. **Statewide Calibrated Sensor Network (`aqmsdata.wbpcb.gov.in`):** Initiated by WBPCB in 2021 across 309 sites in all 23 districts of West Bengal, with continuous operation documented through **June 2026** (statewide analysis) and **December 2026** (live Haldia feeds) `[Verified fact]`. Measures $\\text{PM}_{2.5}$ and $\\text{PM}_{10}$ continuously at institutional/government premises (`Haldia PCB Office`, `Durgachawk Police Station`, `Haldia Police Station`, `Haldia Government College`), with public digital access via `aqmsdata.wbpcb.gov.in` `[Verified fact]`."
+    },
+    {
+      "line": 95,
+      "section": "D. WBPCB Haldia Activity & 2025/2026 Regulatory Context (Task 3)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "2. **Statutory Industrial & Port Compliance Oversight (2025–2026):**"
+    },
+    {
+      "line": 96,
+      "section": "D. WBPCB Haldia Activity & 2025/2026 Regulatory Context (Task 3)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **IOCL Haldia Refinery Half-Yearly EC Compliance Report (Oct 2025 – Mar 2026; published June 18, 2026)** under Consent to Operate `WBPCB/4890720/2024` (valid to May 27, 2029): Documents EC Condition (iii) requiring *\"Air quality monitoring network design should be made on the basis of model exercise\"* and notes the **February 2024** launch of a joint WBPCB–IOCL **Mobile Ambient Air Quality Monitoring Van** streaming live data to WBPCB, CPCB, and the public `[Verified fact]`."
+    },
+    {
+      "line": 97,
+      "section": "D. WBPCB Haldia Activity & 2025/2026 Regulatory Context (Task 3)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Haldia Petrochemicals Ltd. Half-Yearly Environmental Data Generation Report (Oct 1, 2025 – Mar 31, 2026)** under WBPCB Recognition Memo `1554-5/WPB-S/99 (Part-VII)` (dated June 26, 2025): Covers on-site and 10 km buffer ambient monitoring across 12 NAAQS parameters `[Verified fact]`."
+    },
+    {
+      "line": 98,
+      "section": "D. WBPCB Haldia Activity & 2025/2026 Regulatory Context (Task 3)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **SMPK Haldia Dock Complex Post-Monsoon Report (Oct–Dec 2025; dated Jan 10, 2026):** Covers 4 dock/township locations across 12 NAAQS-2009 parameters `[Verified fact]`."
+    },
+    {
+      "line": 99,
+      "section": "D. WBPCB Haldia Activity & 2025/2026 Regulatory Context (Task 3)",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **What AIRTRACE Adds to Existing WBPCB Workflows:** WBPCB already maintains regulatory CAAQMS, state particulate sensors, mobile monitoring, and industrial EC fenceline compliance. However, existing sites are governed either by **industrial emission compliance** (fenceline/10 km plant radii) or **institutional hosting convenience** (police stations, colleges, regional PCB office). AIRTRACE adds a **city-wide, population-weighted spatial coverage optimization layer** that identifies residential wards and sensitive receptors (schools, hospitals) left between these existing points without claiming to replace regulatory dispersion modeling or compliance audits `[Proposed methodology]`."
+    },
+    {
+      "line": 101,
+      "section": "D. WBPCB Haldia Activity & 2025/2026 Regulatory Context (Task 3)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "---"
+    },
+    {
+      "line": 103,
+      "section": "E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "## E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)"
+    },
+    {
+      "line": 105,
+      "section": "E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "### 1. Study Boundary & Administrative Inconsistencies"
+    },
+    {
+      "line": 107,
+      "section": "E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| Boundary Option | Authority & Extent | Ward Count & Geometry Status | CRS & License | Known Inconsistencies & Suitability |"
+    },
+    {
+      "line": 108,
+      "section": "E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| :--- | :--- | :--- | :--- | :--- |"
+    },
+    {
+      "line": 109,
+      "section": "E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **Haldia Municipality (Primary Recommended)** | Haldia Municipality (`haldiamunicipality.org`), Purba Medinipur; **~109–109.65 $\\text{km}^2$** (`102 $\\text{km}^2$` in Yadav et al. 2023; ~9 $\\text{km}^2$ riverine edge) | **29 wards** post-delimitation (2020/2023 records); **26 wards** in Census 2011 (`haldiamunicipality.org/ward-profile`). Vector polygons via DataMeet / OSM / municipal GIS | Native `EPSG:4326`; project to **`EPSG:32645`** (UTM 45N) for metric buffers; Open / Municipal public record | **Ward-count shift (26 → 29 wards)** requires spatial crosswalk when joining 2011 Census tables. **Best primary study boundary** for urban residential equity `[Verified fact]`. |"
+    },
+    {
+      "line": 110,
+      "section": "E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **Haldia Municipality + 2 km Peri-Urban Buffer** | Buffer around municipal polygon | Captures edge industrial clusters and adjacent Sutahata sensor (`dxaqms-106`) | **`EPSG:32645`** | Prevents artificial boundary edge effects (`MAUP`) where industrial emissions immediately outside municipal limits affect border wards `[Proposed methodology]`. |"
+    },
+    {
+      "line": 111,
+      "section": "E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **Haldia Development Authority (HDA) Planning Area** | HDA (`hda.gov.in`) under WB Town & Country Planning Act 1979; **~326.85 $\\text{km}^2$** (plus ~275 $\\text{km}^2$ Khejuri-I & II expansion) | Encompasses Haldia Municipality plus rural blocks (Sutahata, Mahishadal, Khejuri) | Static LUDCP PDF maps (`hda.gov.in`); open vector boundaries `[Unavailable data]` | **Not recommended as primary MVP domain** because vast rural agricultural tracts dilute urban residential coverage metrics `[Verified fact]`. |"
+    },
+    {
+      "line": 113,
+      "section": "E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "### 2. Population Datasets Comparison & Selection"
+    },
+    {
+      "line": 115,
+      "section": "E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| Dataset | Publisher | Ref. Year | Resolution & Units | Population Definition | URL & License | Suitability for 500 m / 1 km Grid |"
+    },
+    {
+      "line": 116,
+      "section": "E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |"
+    },
+    {
+      "line": 117,
+      "section": "E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **WorldPop Constrained UN-Adjusted (`IND_ppp_2020_UNadj_constrained`)** *(Primary Recommended)* | WorldPop, Univ. of Southampton | **2020** | **3 arc-sec (~100 m)**; Persons per pixel (`float32` GeoTIFF) | Residential population dasymetrically constrained exclusively to mapped building/settlement footprints (UN-adjusted) | `[https://hub.worldpop.org/](https://hub.worldpop.org/)` (**CC BY 4.0**) | **High.** Prevents assigning residents to port yards, refineries, or rivers; aggregates cleanly to 500 m / 1 km grids `[Proposed methodology]`. |"
+    },
+    {
+      "line": 118,
+      "section": "E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **Census of India 2011 Ward PCA + Haldia Ward Profile** *(Official Anchor / Fallback)* | Office of the Registrar General & Census Commissioner, India / Haldia Municipality | **2011** | **26 Wards** (vector polygons); Persons & Households (`200,827` pop; `44,065` HH) | Enumerated de facto/de jure resident count at 2011 Census | `[https://censusindia.gov.in/](https://censusindia.gov.in/)` & `[https://www.haldiamunicipality.org/ward-profile](https://www.haldiamunicipality.org/ward-profile)` (**NDSAP / GoI Open Data**) | **Moderate (Coarse).** Official ground truth, but polygon-level (~4 $\\text{km}^2$ avg ward) requires dasymetric disaggregation for 500 m grids `[Historical fact]`. |"
+    },
+    {
+      "line": 119,
+      "section": "E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **GHSL `GHS-POP R2023A`** *(Cross-Check Fallback)* | European Commission JRC | **2020 / 2025** | **100 m** & **1 km** (`ESRI:54009` Mollweide); Persons per cell | Residential population disaggregated via `GHS-BUILT-S` built-up volume/surface | `[https://human-settlement.emergency.copernicus.eu/](https://human-settlement.emergency.copernicus.eu/)` (**CC BY 4.0**) | **High.** Strong secondary check against WorldPop `[Verified fact]`. |"
+    },
+    {
+      "line": 121,
+      "section": "E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Preventing Double-Counting Across Overlapping Station Buffers:**"
+    },
+    {
+      "line": 122,
+      "section": "E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "Never sum population inside individual station buffers ($\\sum_{j} \\text{Pop}(B_j)$), which double-counts residents where buffers intersect. Instead, partition the study domain into mutually exclusive demand cells $i \\in \\mathcal{I}$ (e.g., 500 m × 500 m grid cells in `EPSG:32645`) with pre-aggregated cell population $w_i = \\sum_{p \\in \\text{cell } i} \\text{Pop}_p$. Define a binary coverage indicator $y_i(S) = \\mathbb{I}\\!\\left(\\min_{j \\in S} d(c_i, x_j) \\le R\\right)$. Total covered population is $P_{\\text{cov}}(S) = \\sum_{i \\in \\mathcal{I}} w_i \\, y_i(S)$, guaranteeing each resident cell is counted **at most once** `[Proposed methodology]`."
+    },
+    {
+      "line": 124,
+      "section": "E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "### 3. Land-Use & Sensitive Facility Datasets"
+    },
+    {
+      "line": 126,
+      "section": "E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| Dataset | Publisher & Date | Spatial Resolution | Classes Extracted | License & URL | Key Limitations |"
+    },
+    {
+      "line": 127,
+      "section": "E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| :--- | :--- | :--- | :--- | :--- | :--- |"
+    },
+    {
+      "line": 128,
+      "section": "E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **ESA WorldCover 10 m (`v200`)** | ESA / Copernicus (**2021**) | **10 m** raster (`EPSG:4326`) | Built-up (`50`), Tree cover (`10`), Cropland (`40`), Permanent water (`80`) | **CC BY 4.0** (`[https://esa-worldcover.org/](https://esa-worldcover.org/)`) | Wall-to-wall accuracy, but **cannot distinguish residential from industrial built-up** `[Verified fact]`. |"
+    },
+    {
+      "line": 129,
+      "section": "E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **OpenStreetMap (OSM)** | OSM Contributors (**2026 live**) | Vector polygons, lines, points | `landuse=residential`, `industrial`, `commercial`; roads (`NH-116`, `SH-4`); `amenity=school`, `hospital`, `clinic` | **ODbL** (`[https://www.openstreetmap.org/](https://www.openstreetmap.org/)`) | Provides essential functional land use and sensitive receptors, but building/POI completeness varies across peripheral wards `[Proposed methodology]`. |"
+    },
+    {
+      "line": 130,
+      "section": "E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **HDA LUDCP** | Haldia Dev. Authority | Statutory zoning map | Designated industrial, residential, port, and green-belt zones | Public statutory PDF (`[https://www.hda.gov.in/](https://www.hda.gov.in/)`) | Static PDFs (`[Unavailable data]` as open GIS vectors); use only for qualitative verification `[Verified fact]`. |"
+    },
+    {
+      "line": 132,
+      "section": "E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Epistemic Guardrail on Industrial Land Use:** An `industrial` land-use polygon indicates **potential source proximity**, **not** measured emission flux or ambient concentration intensity `[Verified fact]`."
+    },
+    {
+      "line": 134,
+      "section": "E. Recommended Study Boundary, Population & Land-Use Datasets (Tasks 4 & 5)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "---"
+    },
+    {
+      "line": 136,
+      "section": "F. Recommended Scientific Methodology (Tasks 6, 7 & 8)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "## F. Recommended Scientific Methodology (Tasks 6, 7 & 8)"
+    },
+    {
+      "line": 138,
+      "section": "F. Recommended Scientific Methodology (Tasks 6, 7 & 8)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "### 1. Regulatory Siting Scales vs. AIRTRACE’s Planning Radius"
+    },
+    {
+      "line": 140,
+      "section": "F. Recommended Scientific Methodology (Tasks 6, 7 & 8)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **CPCB Siting Criteria:** CPCB *Guidelines for Ambient Air Quality Monitoring* (`NAAQMS/36/2012-13` / CPCB 2003) define four spatial scales of representativeness `[Verified fact]`:"
+    },
+    {
+      "line": 141,
+      "section": "F. Recommended Scientific Methodology (Tasks 6, 7 & 8)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "1. **Microscale:** Several meters up to ~100 m (street canyons, immediate point sources)."
+    },
+    {
+      "line": 142,
+      "section": "F. Recommended Scientific Methodology (Tasks 6, 7 & 8)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "2. **Middle scale:** ~100 m to 0.5 km (neighborhood blocks)."
+    },
+    {
+      "line": 143,
+      "section": "F. Recommended Scientific Methodology (Tasks 6, 7 & 8)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "3. **Neighborhood scale:** **~0.5 km to 4.0 km** (uniform land-use residential/commercial districts)."
+    },
+    {
+      "line": 144,
+      "section": "F. Recommended Scientific Methodology (Tasks 6, 7 & 8)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "4. **Urban scale:** ~4.0 km to 50 km (city-wide background)."
+    },
+    {
+      "line": 145,
+      "section": "F. Recommended Scientific Methodology (Tasks 6, 7 & 8)",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Justification & Qualification of a 2 km Radius:** A **2.0 km ($2000\\text{ m}$) planning radius** lies squarely inside CPCB’s **Neighborhood scale (0.5–4.0 km)** definition `[Verified fact]`. However, actual spatial representativeness depends on pollutant atmospheric lifetime, terrain, and meteorology (e.g., primary traffic $\\text{NO}_2$ decays over hundreds of meters, whereas secondary $\\text{PM}_{2.5}$ is regionally homogeneous across kilometers, as shown in WBPCB’s statewide sensor study `[Verified fact]`). Therefore, $R = 2.0\\text{ km}$ **must** be presented strictly as an **adjustable illustrative planning parameter** evaluated across a sensitivity range ($R \\in \\{1.0, 1.5, 2.0, 3.0\\}\\text{ km}$) `[Proposed methodology]`."
+    },
+    {
+      "line": 147,
+      "section": "F. Recommended Scientific Methodology (Tasks 6, 7 & 8)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "### 2. Evaluation of Spatial Optimization Methods"
+    },
+    {
+      "line": 149,
+      "section": "F. Recommended Scientific Methodology (Tasks 6, 7 & 8)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| Method | Mathematical / Conceptual Basis | Strengths | Weaknesses | MVP Suitability |"
+    },
+    {
+      "line": 150,
+      "section": "F. Recommended Scientific Methodology (Tasks 6, 7 & 8)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| :--- | :--- | :--- | :--- | :--- |"
+    },
+    {
+      "line": 151,
+      "section": "F. Recommended Scientific Methodology (Tasks 6, 7 & 8)",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **Maximal Covering Location Problem (MCLP; Church & ReVelle, 1974)** | Maximize weighted demand (population + sensitive facilities) within distance $R$ of $\\le k$ new stations | Directly models neighborhood-scale coverage thresholds; naturally prevents double-counting; admits exact MILP & fast greedy solutions | Sensitive to choice of threshold radius $R$ (hard step-function cutoff) | **Recommended Primary Model** (`[Proposed methodology]`) |"
+    },
+    {
+      "line": 152,
+      "section": "F. Recommended Scientific Methodology (Tasks 6, 7 & 8)",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **Greedy Marginal Gain Heuristic** | Iteratively select candidate $j^* = \\arg\\max_j [F(S \\cup \\{j\\}) - F(S)]$ for $t = 1 \\dots k$ | Submodular maximization guarantees $\\ge (1 - 1/e) \\approx 63.2\\%$ of global optimum (Nemhauser et al., 1978); instant runtime; transparent step-by-step audit trail | Not guaranteed globally optimal for non-submodular penalties | **Recommended MVP Solver** (paired with exact MILP benchmark) (`[Proposed methodology]`) |"
+    },
+    {
+      "line": 153,
+      "section": "F. Recommended Scientific Methodology (Tasks 6, 7 & 8)",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **p-Median Location Model (Hakimi, 1964)** | Minimize $\\sum_{i} w_i \\min_{j \\in S} d(c_i, x_j)$ | Smooth distance decay without arbitrary cutoff $R$ | Favors dense central hubs; leaves peripheral residential wards completely uncovered | **Benchmark / Secondary Diagnostic** (`[Proposed methodology]`) |"
+    },
+    {
+      "line": 154,
+      "section": "F. Recommended Scientific Methodology (Tasks 6, 7 & 8)",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **Static Multi-Criteria Weighted Scoring** | Rank cells via $\\sum_m \\alpha_m z_{im}$ (e.g., pop + industry + road density) | Simple to compute | **No spatial interaction term:** top-$k$ cells cluster in the exact same high-scoring neighborhood unless paired with coverage/redundancy constraints; weights lack empirical calibration | **Not recommended standalone** (`[Proposed methodology]`) |"
+    },
+    {
+      "line": 156,
+      "section": "F. Recommended Scientific Methodology (Tasks 6, 7 & 8)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "### 3. Evaluation of Wind Climatology & Sentinel-5P $\\text{NO}_2$ (Task 8)"
+    },
+    {
+      "line": 158,
+      "section": "F. Recommended Scientific Methodology (Tasks 6, 7 & 8)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Wind Direction (Exclude from MVP Objective; Optional Climatological Overlay Only):**"
+    },
+    {
+      "line": 159,
+      "section": "F. Recommended Scientific Methodology (Tasks 6, 7 & 8)",
+      "classification": "inference",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* *Why instantaneous wind is invalid:* Instantaneous wind direction fluctuates hourly and reverses diurnally (coastal sea-breeze/land-breeze at the Hooghly–Haldi confluence) and seasonally (SW monsoon vs. NE winter winds). Optimizing permanent station coordinates on a single weather snapshot or single ERA5/IMD grid cell (~9–25 km) produces arbitrary, non-stationary placements `[Research inference]`."
+    },
+    {
+      "line": 160,
+      "section": "F. Recommended Scientific Methodology (Tasks 6, 7 & 8)",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* *Recommendation:* **Exclude wind from the MVP optimization objective.** If explored in post-MVP scenario analysis, use only **multi-year seasonal wind-rose climatology** (e.g., winter vs. monsoon prevailing sectors) as a qualitative visual overlay `[Proposed methodology]`."
+    },
+    {
+      "line": 161,
+      "section": "F. Recommended Scientific Methodology (Tasks 6, 7 & 8)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **Sentinel-5P TROPOMI $\\text{NO}_2$ (Exclude from MVP Objective; Regional Context Only):**"
+    },
+    {
+      "line": 162,
+      "section": "F. Recommended Scientific Methodology (Tasks 6, 7 & 8)",
+      "classification": "inference",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* *Physical & spatial mismatch:* TROPOMI measures **tropospheric vertical column density ($\\text{mol/m}^2$)** integrated from the surface to the tropopause at **$3.5 \\times 5.5\\text{ km}$** nadir spatial resolution (`~19.25 km²` per pixel) `[Verified fact]`. Across Haldia Municipality (`~109 km²`), the entire city spans only **~5–7 coarse pixels**, making it incapable of resolving neighborhood-scale (500 m–2 km) residential gaps, and elevated refinery/power-plant plumes aloft decouple column $\\text{NO}_2$ from breathing-zone concentrations `[Research inference]`."
+    },
+    {
+      "line": 163,
+      "section": "F. Recommended Scientific Methodology (Tasks 6, 7 & 8)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* *Recommendation:* **Exclude Sentinel-5P $\\text{NO}_2$ from MVP scoring/optimization.**"
+    },
+    {
+      "line": 165,
+      "section": "F. Recommended Scientific Methodology (Tasks 6, 7 & 8)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "---"
+    },
+    {
+      "line": 167,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "## G. Mathematical Definitions and Assumptions (Task 7)"
+    },
+    {
+      "line": 169,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "### 1. Spatial Domain & Demand Discretization"
+    },
+    {
+      "line": 171,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "Let $\\Omega \\subset \\mathbb{R}^2$ denote the Haldia Municipality boundary projected in **`EPSG:32645` (WGS 84 / UTM Zone 45N, meters)**, partitioned into $N$ square grid cells $i \\in \\mathcal{I} = \\{1, \\dots, N\\}$ of side length $\\Delta x \\in \\{500\\text{ m}, 1000\\text{ m}\\}$ with centroids $c_i \\in \\mathbb{R}^2$."
+    },
+    {
+      "line": 173,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "For each demand cell $i \\in \\mathcal{I}$, define:"
+    },
+    {
+      "line": 174,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* $P_i \\ge 0$: Residential population aggregated from **WorldPop 100 m Constrained (2020)** pixels falling inside cell $i$ (excluding open water masks from ESA WorldCover `v200`)."
+    },
+    {
+      "line": 175,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* $F_i \\ge 0$: Count (or capacity-weighted score) of sensitive facilities (`schools`, `hospitals`, `clinics` from OSM) inside cell $i$."
+    },
+    {
+      "line": 176,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* $U_i \\in [0, 1]$: Residential land-use share inside cell $i$ (derived from OSM `landuse=residential` intersected with ESA WorldCover built-up class `50`)."
+    },
+    {
+      "line": 178,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "Define the normalized demand weight $w_i$ of cell $i$:"
+    },
+    {
+      "line": 179,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "$$w_i = \\lambda_{\\text{pop}} \\frac{P_i}{\\sum_{m \\in \\mathcal{I}} P_m} + \\lambda_{\\text{fac}} \\frac{F_i}{\\max\\!\\left(1, \\sum_{m \\in \\mathcal{I}} F_m\\right)} + \\lambda_{\\text{res}} \\frac{U_i}{\\max\\!\\left(1, \\sum_{m \\in \\mathcal{I}} U_m\\right)}$$"
+    },
+    {
+      "line": 180,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "subject to $\\lambda_{\\text{pop}} + \\lambda_{\\text{fac}} + \\lambda_{\\text{res}} = 1$, with defensible transparent defaults $(\\lambda_{\\text{pop}}, \\lambda_{\\text{fac}}, \\lambda_{\\text{res}}) = (0.70, 0.20, 0.10)$ tested under $\\pm 25\\%$ weight perturbation `[Proposed methodology]`."
+    },
+    {
+      "line": 182,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "### 2. Baseline Coverage & Candidate Site Set"
+    },
+    {
+      "line": 184,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "Let $S_0$ be the set of active baseline stations (`N = 1` regulatory CAAQMS or `N = 5` regulatory + WBPCB sensor tier), and let $\\mathcal{J}$ be the set of feasible candidate grid centroids inside residential/accessible urban cells ($U_j > 0$, outside water bodies and restricted industrial plant interiors)."
+    },
+    {
+      "line": 186,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "For an illustrative neighborhood-scale planning radius $R > 0$ (default $R = 2000\\text{ m}$), define the binary coverage matrix $a_{ij} \\in \\{0, 1\\}$:"
+    },
+    {
+      "line": 187,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "$$a_{ij} = \\begin{cases} 1, & \\text{if } \\|c_i - x_j\\|_2 \\le R \\\\ 0, & \\text{otherwise} \\end{cases}$$"
+    },
+    {
+      "line": 189,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "The set of initially uncovered demand cells is:"
+    },
+    {
+      "line": 190,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "$$\\mathcal{I}_{\\text{uncov}}(S_0) = \\left\\{ i \\in \\mathcal{I} \\;\\middle|\\; \\max_{s \\in S_0} a_{is} = 0 \\right\\}$$"
+    },
+    {
+      "line": 192,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "### 3. MCLP Objective Function & Greedy Selection Rule"
+    },
+    {
+      "line": 194,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "Given a budget of $k \\in \\mathbb{Z}^+$ new candidate monitoring sites ($S_{\\text{new}} \\subseteq \\mathcal{J}, |S_{\\text{new}}| \\le k$), AIRTRACE solves:"
+    },
+    {
+      "line": 195,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "$$\\max_{S_{\\text{new}} \\subseteq \\mathcal{J}} \\; Z(S_{\\text{new}}) = \\sum_{i \\in \\mathcal{I}_{\\text{uncov}}(S_0)} w_i \\, y_i \\quad \\text{subject to} \\quad y_i \\le \\sum_{j \\in S_{\\text{new}}} a_{ij} \\;\\; \\forall i \\in \\mathcal{I}_{\\text{uncov}}(S_0), \\quad |S_{\\text{new}}| \\le k, \\quad y_i \\in \\{0, 1\\}$$"
+    },
+    {
+      "line": 197,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "Under the **Greedy Marginal Gain Algorithm**, starting from $S^{(0)} = \\emptyset$, at step $t \\in \\{1, \\dots, k\\}$:"
+    },
+    {
+      "line": 198,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "$$j_t^* = \\arg\\max_{j \\in \\mathcal{J} \\setminus S^{(t-1)}} \\sum_{i \\in \\mathcal{I}_{\\text{uncov}}(S_0 \\cup S^{(t-1)})} w_i \\, a_{ij}, \\qquad S^{(t)} = S^{(t-1)} \\cup \\{j_t^*\\}$$"
+    },
+    {
+      "line": 200,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "### 4. Core Modeling Assumptions & Limitations"
+    },
+    {
+      "line": 202,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "1. **Isotropic Euclidean Buffer Assumption:** Circular Euclidean distance $\\|c_i - x_j\\|_2 \\le R$ approximates CPCB neighborhood-scale representativeness ($0.5\\text{–}4.0\\text{ km}$) without modeling wind advection, stack heights, or street-canyon channeling `[Proposed methodology]`."
+    },
+    {
+      "line": 203,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "2. **Static Residential Nighttime Distribution:** WorldPop and Census grids represent residential home locations rather than daytime industrial worker commuting flows `[Verified fact]`."
+    },
+    {
+      "line": 204,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "3. **Candidate Investigation Output:** Selected centroids $j_t^*$ represent **priority search zones (e.g., 500 m × 500 m cells)** requiring local field siting verification (power, security, inlet height 3–10 m, obstacle clearance per CPCB guidelines), not exact rooftop coordinates `[Proposed methodology]`."
+    },
+    {
+      "line": 206,
+      "section": "G. Mathematical Definitions and Assumptions (Task 7)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "---"
+    },
+    {
+      "line": 208,
+      "section": "H. Validation Plan (Task 9)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "## H. Validation Plan (Task 9)"
+    },
+    {
+      "line": 210,
+      "section": "H. Validation Plan (Task 9)",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "Because AIRTRACE is a network-planning prototype without newly purchased reference hardware, validation is structured into five non-hardware verification layers `[Proposed methodology]`:"
+    },
+    {
+      "line": 212,
+      "section": "H. Validation Plan (Task 9)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| Validation Method | What It Actually Validates | What It Does NOT Validate | Implementation Protocol |"
+    },
+    {
+      "line": 213,
+      "section": "H. Validation Plan (Task 9)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| :--- | :--- | :--- | :--- |"
+    },
+    {
+      "line": 214,
+      "section": "H. Validation Plan (Task 9)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **1. Software & Exact-Solver Verification** | Mathematical correctness of geometry buffering in `EPSG:32645`, zero double-counting, and greedy optimality gap | Real-world pollution concentrations or health outcomes | Run `pytest` unit tests + compare greedy $Z(S_{\\text{greedy}})$ against exact MILP $Z(S_{\\text{MILP}})$ via `scipy.optimize.milp` |"
+    },
+    {
+      "line": 215,
+      "section": "H. Validation Plan (Task 9)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **2. Null-Model Baseline Comparison** | That spatial optimization covers significantly more unserved residents/facilities than naive placement | Physical pollutant dispersion | Compare AIRTRACE’s $k$-site coverage gain against $M = 500$ Monte Carlo random trials and uniform grid sampling |"
+    },
+    {
+      "line": 216,
+      "section": "H. Validation Plan (Task 9)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **3. Radius & Weight Sensitivity Analysis** | Robustness of recommended zones to modeling assumptions ($R$ and $\\lambda$) | Optimal physical radius $R$ | Sweep $R \\in \\{1.0, 1.5, 2.0, 2.5, 3.0\\}\\text{ km}$ and $\\lambda \\pm 25\\%$; report **Jaccard stability** of top-$k$ selected zones |"
+    },
+    {
+      "line": 217,
+      "section": "H. Validation Plan (Task 9)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **4. Leave-One-Out Station Holdout** | Whether the algorithm recovers known residential monitoring needs when an active station is masked | Accuracy of unmonitored pollutant levels | Mask `Priyambada Housing Estate` (or `Durgachawk PS dxaqms-111`) from $S_0$ and test whether AIRTRACE prioritizes that residential zone |"
+    },
+    {
+      "line": 218,
+      "section": "H. Validation Plan (Task 9)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "| **5. Empirical Cross-Station Divergence Diagnostic** | Whether Haldia’s existing stations actually experience spatially distinct $\\text{PM}_{2.5}/\\text{PM}_{10}$ regimes | Concentrations in completely unmonitored wards | Analyze historical hourly/daily time series from `aqmsdata.wbpcb.gov.in` (`dxaqms-107, 111, 112, 115`) to compute pairwise correlations ($r$) and NAAQS exceedance divergence |"
+    },
+    {
+      "line": 220,
+      "section": "H. Validation Plan (Task 9)",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "---"
+    },
+    {
+      "line": 222,
+      "section": "I. Evidence-Supported Claims Suitable for a Hackathon Presentation",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "## I. Evidence-Supported Claims Suitable for a Hackathon Presentation"
+    },
+    {
+      "line": 224,
+      "section": "I. Evidence-Supported Claims Suitable for a Hackathon Presentation",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "1. **\"Peer-reviewed research on Haldia (Yadav et al., 2023) documented that the city’s legacy 4-station NAMP network (`Bhawanipur`, `Bhunia Raichak`, `Supermarket`, `WBIIDC`) was concentrated in the industrial belt, leaving rapidly urbanizing residential areas under-represented through 2019.\"** `[Historical fact]`"
+    },
+    {
+      "line": 225,
+      "section": "I. Evidence-Supported Claims Suitable for a Hackathon Presentation",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "2. **\"While WBPCB has since added a regulatory CAAQMS at `Priyambada Housing Estate` and four municipal particulate sensors (`dxaqms-*`), Haldia’s ~109 $\\text{km}^2$ municipal footprint still contains substantial residential and sensitive-facility zones outside neighborhood-scale regulatory coverage.\"** `[Verified fact / Research inference]`"
+    },
+    {
+      "line": 226,
+      "section": "I. Evidence-Supported Claims Suitable for a Hackathon Presentation",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "3. **\"AIRTRACE uses a deduplicated Maximal Covering Location Problem (MCLP) over dasymetric 100 m population grids (WorldPop) and OSM sensitive facilities in `EPSG:32645` to identify candidate monitoring zones—achieving provably higher population coverage than random or uniform placement.\"** `[Proposed methodology]`"
+    },
+    {
+      "line": 227,
+      "section": "I. Evidence-Supported Claims Suitable for a Hackathon Presentation",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "4. **\"Our buffer radius ($R = 2\\text{ km}$) aligns with CPCB’s Neighborhood Scale ($0.5\\text{–}4.0\\text{ km}$) siting framework and is stress-tested across $1\\text{–}3\\text{ km}$ sensitivity sweeps rather than treated as a fixed constant.\"** `[Verified fact / Proposed methodology]`"
+    },
+    {
+      "line": 229,
+      "section": "I. Evidence-Supported Claims Suitable for a Hackathon Presentation",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "---"
+    },
+    {
+      "line": 231,
+      "section": "J. Claims That Must Be Qualified or Avoided",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "## J. Claims That Must Be Qualified or Avoided"
+    },
+    {
+      "line": 233,
+      "section": "J. Claims That Must Be Qualified or Avoided",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **AVOID:** *\"Haldia has no residential air-quality monitoring.\"* → **QUALIFY:** Haldia has one active regulatory CAAQMS at `Priyambada Housing Estate` and four WBPCB particulate sensors (`dxaqms-*`, including `Durgachawk Police Station` and `Haldia Government College`), so AIRTRACE targets remaining spatial coverage gaps across the 29 municipal wards `[Verified fact]`."
+    },
+    {
+      "line": 234,
+      "section": "J. Claims That Must Be Qualified or Avoided",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **AVOID:** *\"AIRTRACE detects air pollution hotspots or estimates personal health exposure.\"* → **QUALIFY:** Without dispersion modeling or dense reference measurements, AIRTRACE identifies **candidate locations for network coverage investigation**, not emission intensity or epidemiological risk `[Verified fact]`."
+    },
+    {
+      "line": 235,
+      "section": "J. Claims That Must Be Qualified or Avoided",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **AVOID:** *\"A 2 km radius is the exact physical plume distance of industrial pollution in Haldia.\"* → **QUALIFY:** $R = 2\\text{ km}$ is an **adjustable illustrative planning parameter** within CPCB’s $0.5\\text{–}4\\text{ km}$ neighborhood-scale guideline `[Verified fact]`."
+    },
+    {
+      "line": 236,
+      "section": "J. Claims That Must Be Qualified or Avoided",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **AVOID:** *\"WBPCB lacks monitoring workflows and needs AIRTRACE to replace its network.\"* → **QUALIFY:** WBPCB operates CAAQMS, manual NAMP, 309 statewide sensors, and EC compliance audits; AIRTRACE complements those workflows with an open, reproducible spatial-equity prioritization diagnostic `[Verified fact / Proposed methodology]`."
+    },
+    {
+      "line": 237,
+      "section": "J. Claims That Must Be Qualified or Avoided",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "* **AVOID:** *\"Sagar Mahavidyalaya and Paranchak Sikshaniketan are monitoring stations inside Haldia.\"* → **QUALIFY:** Aggregators group them under Haldia by proximity, but they lie in Sagar Island (South 24 Parganas) and Sutahata block, respectively `[Verified fact]`."
+    },
+    {
+      "line": 239,
+      "section": "J. Claims That Must Be Qualified or Avoided",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "---"
+    },
+    {
+      "line": 241,
+      "section": "K. Unresolved Research Questions",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "## K. Unresolved Research Questions"
+    },
+    {
+      "line": 243,
+      "section": "K. Unresolved Research Questions",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "1. **Exact WGS84 Coordinates of Legacy & Sensor Stations:** Plain-text decimal coordinates for the 4 legacy NAMP stations (`Supermarket`, `WBIIDC`, `Bhawanipur`, `Bhunia Raichak`) and the 4 `dxaqms-*` sensors inside Haldia are `[Unavailable data]` in public text tables and must be queried directly from CPCB/WBPCB portal API endpoints (`airquality.cpcb.gov.in` / `aqmsdata.wbpcb.gov.in`)."
+    },
+    {
+      "line": 244,
+      "section": "K. Unresolved Research Questions",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "2. **Current (2026) Operational Status of Legacy Manual NAMP Stations:** Whether `Bhawanipur`, `Bhunia Raichak`, `Supermarket`, and `WBIIDC` remain actively sampled manually by WBPCB alongside `Priyambada Housing Estate` CAAQMS is `[Current status not verified]` without the latest WBPCB Annual Report NAMP annexure."
+    },
+    {
+      "line": 245,
+      "section": "K. Unresolved Research Questions",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "3. **Official 29-Ward GIS Shapefile & Post-2011 Census Counts:** India’s decennial Census following 2011 was postponed, and an official vector shapefile of Haldia Municipality’s post-delimitation 29 wards is `[Unavailable data]` in open portals (requiring digitization from municipal ward maps or harmonization with the 26-ward Census 2011 boundary) `[Historical fact / Verified fact]`."
+    },
+    {
+      "line": 246,
+      "section": "K. Unresolved Research Questions",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "4. **Calibrated Gas-Sensor Cross-Sensitivity in `dxaqms-*`:** While WBPCB’s statewide sensor study validates $\\text{PM}_{2.5}$ and $\\text{PM}_{10}$ optical measurements across 309 sites, it explicitly notes electrochemical cross-sensitivity limitations for $\\text{SO}_2$ and $\\text{NO}_2$ sensors—meaning gaseous coverage gaps remain even where `dxaqms-*` particulate sensors exist `[Verified fact]`."
+    },
+    {
+      "line": 248,
+      "section": "K. Unresolved Research Questions",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "---"
+    },
+    {
+      "line": 250,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "## L. Machine-Readable Data Tables"
+    },
+    {
+      "line": 252,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "### 1. Verified Haldia Station Inventory (`JSON`)"
+    },
+    {
+      "line": 255,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "{"
+    },
+    {
+      "line": 256,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"metadata\": {"
+    },
+    {
+      "line": 257,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"city\": \"Haldia\","
+    },
+    {
+      "line": 258,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"district\": \"Purba Medinipur\","
+    },
+    {
+      "line": 259,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"state\": \"West Bengal\","
+    },
+    {
+      "line": 260,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"country\": \"India\","
+    },
+    {
+      "line": 261,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"verification_date\": \"2026-12-24\","
+    },
+    {
+      "line": 262,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"coordinate_policy\": \"null indicates exact WGS84 coordinates not verified from primary plain-text source\""
+    },
+    {
+      "line": 263,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "},"
+    },
+    {
+      "line": 264,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"stations\": ["
+    },
+    {
+      "line": 265,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "{"
+    },
+    {
+      "line": 266,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"station_id\": \"CPCB_WBPCB_CAAQMS_01\","
+    },
+    {
+      "line": 267,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"official_name\": \"Priyambada Housing Estate, Haldia - WBPCB\","
+    },
+    {
+      "line": 268,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"tier\": \"regulatory_caaqms\","
+    },
+    {
+      "line": 269,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"locality\": \"Priyambada Housing Estate, Khanjanchak/Durgachak, Haldia 721602\","
+    },
+    {
+      "line": 270,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"latitude\": null,"
+    },
+    {
+      "line": 271,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"longitude\": null,"
+    },
+    {
+      "line": 272,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"pollutants\": [\"PM2.5\", \"PM10\", \"SO2\", \"NO2\", \"CO\", \"O3\", \"NH3\"],"
+    },
+    {
+      "line": 273,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"status\": \"active\","
+    },
+    {
+      "line": 274,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"epistemic_status\": \"Verified fact\","
+    },
+    {
+      "line": 275,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"latest_evidence\": \"2026-12\","
+    },
+    {
+      "line": 276,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"include_in_baseline\": true,"
+    },
+    {
+      "line": 277,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"source_url\": \"https://www.niti.gov.in/node/1508\""
+    },
+    {
+      "line": 278,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "},"
+    },
+    {
+      "line": 279,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "{"
+    },
+    {
+      "line": 280,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"station_id\": \"WBPCB_SENSOR_DXAQMS_115\","
+    },
+    {
+      "line": 281,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"official_name\": \"Haldia PCB Office\","
+    },
+    {
+      "line": 282,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"alt_id\": \"dxaqms-115\","
+    },
+    {
+      "line": 283,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"tier\": \"wbpcb_calibrated_sensor\","
+    },
+    {
+      "line": 284,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"locality\": \"WBPCB Regional Office, Haldia 721607\","
+    },
+    {
+      "line": 285,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"latitude\": null,"
+    },
+    {
+      "line": 286,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"longitude\": null,"
+    },
+    {
+      "line": 287,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"pollutants\": [\"PM2.5\", \"PM10\"],"
+    },
+    {
+      "line": 288,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"status\": \"active\","
+    },
+    {
+      "line": 289,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"epistemic_status\": \"Verified fact\","
+    },
+    {
+      "line": 290,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"latest_evidence\": \"2026-12\","
+    },
+    {
+      "line": 291,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"include_in_baseline\": true,"
+    },
+    {
+      "line": 292,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"source_url\": \"https://aqmsdata.wbpcb.gov.in/\""
+    },
+    {
+      "line": 293,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "},"
+    },
+    {
+      "line": 294,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "{"
+    },
+    {
+      "line": 295,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"station_id\": \"WBPCB_SENSOR_DXAQMS_111\","
+    },
+    {
+      "line": 296,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"official_name\": \"Durgachawk Police Station\","
+    },
+    {
+      "line": 297,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"alt_id\": \"dxaqms-111\","
+    },
+    {
+      "line": 298,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"tier\": \"wbpcb_calibrated_sensor\","
+    },
+    {
+      "line": 299,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"locality\": \"Durgachak New Colony, Durgachak, Haldia 721602\","
+    },
+    {
+      "line": 300,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"latitude\": null,"
+    },
+    {
+      "line": 301,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"longitude\": null,"
+    },
+    {
+      "line": 302,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"pollutants\": [\"PM2.5\", \"PM10\"],"
+    },
+    {
+      "line": 303,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"status\": \"active\","
+    },
+    {
+      "line": 304,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"epistemic_status\": \"Verified fact\","
+    },
+    {
+      "line": 305,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"latest_evidence\": \"2026-12\","
+    },
+    {
+      "line": 306,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"include_in_baseline\": true,"
+    },
+    {
+      "line": 307,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"source_url\": \"https://aqmsdata.wbpcb.gov.in/\""
+    },
+    {
+      "line": 308,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "},"
+    },
+    {
+      "line": 309,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "{"
+    },
+    {
+      "line": 310,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"station_id\": \"WBPCB_SENSOR_DXAQMS_112\","
+    },
+    {
+      "line": 311,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"official_name\": \"Haldia Police Station\","
+    },
+    {
+      "line": 312,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"alt_id\": \"dxaqms-112\","
+    },
+    {
+      "line": 313,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"tier\": \"wbpcb_calibrated_sensor\","
+    },
+    {
+      "line": 314,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"locality\": \"Haldia Dock Complex, Haldia 721606\","
+    },
+    {
+      "line": 315,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"latitude\": null,"
+    },
+    {
+      "line": 316,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"longitude\": null,"
+    },
+    {
+      "line": 317,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"pollutants\": [\"PM2.5\", \"PM10\"],"
+    },
+    {
+      "line": 318,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"status\": \"active\","
+    },
+    {
+      "line": 319,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"epistemic_status\": \"Verified fact\","
+    },
+    {
+      "line": 320,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"latest_evidence\": \"2026-12\","
+    },
+    {
+      "line": 321,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"include_in_baseline\": true,"
+    },
+    {
+      "line": 322,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"source_url\": \"https://aqmsdata.wbpcb.gov.in/\""
+    },
+    {
+      "line": 323,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "},"
+    },
+    {
+      "line": 324,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "{"
+    },
+    {
+      "line": 325,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"station_id\": \"WBPCB_SENSOR_DXAQMS_107\","
+    },
+    {
+      "line": 326,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"official_name\": \"Haldia Government College\","
+    },
+    {
+      "line": 327,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"alt_id\": \"dxaqms-107\","
+    },
+    {
+      "line": 328,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"tier\": \"wbpcb_calibrated_sensor\","
+    },
+    {
+      "line": 329,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"locality\": \"Khudiram Nagar, Haldia 721607\","
+    },
+    {
+      "line": 330,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"latitude\": null,"
+    },
+    {
+      "line": 331,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"longitude\": null,"
+    },
+    {
+      "line": 332,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"pollutants\": [\"PM2.5\", \"PM10\"],"
+    },
+    {
+      "line": 333,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"status\": \"active\","
+    },
+    {
+      "line": 334,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"epistemic_status\": \"Verified fact\","
+    },
+    {
+      "line": 335,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"latest_evidence\": \"2026-12\","
+    },
+    {
+      "line": 336,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"include_in_baseline\": true,"
+    },
+    {
+      "line": 337,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"source_url\": \"https://aqmsdata.wbpcb.gov.in/\""
+    },
+    {
+      "line": 338,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "},"
+    },
+    {
+      "line": 339,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "{"
+    },
+    {
+      "line": 340,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"station_id\": \"WBPCB_NAMP_SUPERMARKET\","
+    },
+    {
+      "line": 341,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"official_name\": \"Supermarket (Durgachak), Haldia\","
+    },
+    {
+      "line": 342,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"tier\": \"manual_namp\","
+    },
+    {
+      "line": 343,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"locality\": \"Durgachak, Haldia\","
+    },
+    {
+      "line": 344,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"latitude\": null,"
+    },
+    {
+      "line": 345,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"longitude\": null,"
+    },
+    {
+      "line": 346,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"pollutants\": [\"PM10\", \"SO2\", \"NO2\"],"
+    },
+    {
+      "line": 347,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"status\": \"unverified_current\","
+    },
+    {
+      "line": 348,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"epistemic_status\": \"Historical fact\","
+    },
+    {
+      "line": 349,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"latest_evidence\": \"2019\","
+    },
+    {
+      "line": 350,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"include_in_baseline\": false,"
+    },
+    {
+      "line": 351,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"source_url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9825091/\""
+    },
+    {
+      "line": 352,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "},"
+    },
+    {
+      "line": 353,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "{"
+    },
+    {
+      "line": 354,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"station_id\": \"WBPCB_NAMP_WBIIDC\","
+    },
+    {
+      "line": 355,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"official_name\": \"WBIIDC Building, Haldia\","
+    },
+    {
+      "line": 356,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"tier\": \"manual_namp\","
+    },
+    {
+      "line": 357,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"locality\": \"WBIIDC Industrial Zone, Haldia\","
+    },
+    {
+      "line": 358,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"latitude\": null,"
+    },
+    {
+      "line": 359,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"longitude\": null,"
+    },
+    {
+      "line": 360,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"pollutants\": [\"PM10\", \"SO2\", \"NO2\"],"
+    },
+    {
+      "line": 361,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"status\": \"unverified_current\","
+    },
+    {
+      "line": 362,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"epistemic_status\": \"Historical fact\","
+    },
+    {
+      "line": 363,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"latest_evidence\": \"2019\","
+    },
+    {
+      "line": 364,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"include_in_baseline\": false,"
+    },
+    {
+      "line": 365,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"source_url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9825091/\""
+    },
+    {
+      "line": 366,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "},"
+    },
+    {
+      "line": 367,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "{"
+    },
+    {
+      "line": 368,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"station_id\": \"WBPCB_NAMP_BHAWANIPUR\","
+    },
+    {
+      "line": 369,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"official_name\": \"Bhawanipur, Haldia\","
+    },
+    {
+      "line": 370,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"tier\": \"manual_namp\","
+    },
+    {
+      "line": 371,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"locality\": \"Bhawanipur Industrial Belt, Haldia\","
+    },
+    {
+      "line": 372,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"latitude\": null,"
+    },
+    {
+      "line": 373,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"longitude\": null,"
+    },
+    {
+      "line": 374,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"pollutants\": [\"PM10\", \"SO2\", \"NO2\"],"
+    },
+    {
+      "line": 375,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"status\": \"unverified_current\","
+    },
+    {
+      "line": 376,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"epistemic_status\": \"Historical fact\","
+    },
+    {
+      "line": 377,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"latest_evidence\": \"2019\","
+    },
+    {
+      "line": 378,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"include_in_baseline\": false,"
+    },
+    {
+      "line": 379,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"source_url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9825091/\""
+    },
+    {
+      "line": 380,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "},"
+    },
+    {
+      "line": 381,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "{"
+    },
+    {
+      "line": 382,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"station_id\": \"WBPCB_NAMP_BHUNIA_RAICHAK\","
+    },
+    {
+      "line": 383,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"official_name\": \"Bhunia Raichak, Haldia\","
+    },
+    {
+      "line": 384,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"tier\": \"manual_namp\","
+    },
+    {
+      "line": 385,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"locality\": \"Bhunia Raichak / Debhog Industrial Belt, Haldia\","
+    },
+    {
+      "line": 386,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"latitude\": null,"
+    },
+    {
+      "line": 387,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"longitude\": null,"
+    },
+    {
+      "line": 388,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"pollutants\": [\"PM10\", \"SO2\", \"NO2\"],"
+    },
+    {
+      "line": 389,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"status\": \"unverified_current\","
+    },
+    {
+      "line": 390,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"epistemic_status\": \"Historical fact\","
+    },
+    {
+      "line": 391,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"latest_evidence\": \"2019\","
+    },
+    {
+      "line": 392,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"include_in_baseline\": false,"
+    },
+    {
+      "line": 393,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"source_url\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9825091/\""
+    },
+    {
+      "line": 394,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "},"
+    },
+    {
+      "line": 395,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "{"
+    },
+    {
+      "line": 396,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"station_id\": \"WBPCB_SENSOR_DXAQMS_106_EXCLUDED\","
+    },
+    {
+      "line": 397,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"official_name\": \"Paranchak Sikshaniketan (H.S.)\","
+    },
+    {
+      "line": 398,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"alt_id\": \"dxaqms-106\","
+    },
+    {
+      "line": 399,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"tier\": \"external_peri_urban_sensor\","
+    },
+    {
+      "line": 400,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"locality\": \"Sutahata Block, Purba Medinipur\","
+    },
+    {
+      "line": 401,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"latitude\": null,"
+    },
+    {
+      "line": 402,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"longitude\": null,"
+    },
+    {
+      "line": 403,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"pollutants\": [\"PM2.5\", \"PM10\"],"
+    },
+    {
+      "line": 404,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"status\": \"active\","
+    },
+    {
+      "line": 405,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"epistemic_status\": \"Verified fact\","
+    },
+    {
+      "line": 406,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"latest_evidence\": \"2026-12\","
+    },
+    {
+      "line": 407,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"include_in_baseline\": false,"
+    },
+    {
+      "line": 408,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"exclusion_reason\": \"Outside Haldia Municipality boundary (Sutahata block)\","
+    },
+    {
+      "line": 409,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"source_url\": \"https://aqmsdata.wbpcb.gov.in/\""
+    },
+    {
+      "line": 410,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "},"
+    },
+    {
+      "line": 411,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "{"
+    },
+    {
+      "line": 412,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"station_id\": \"WBPCB_SAGAR_MAHAVIDYALAYA_EXCLUDED\","
+    },
+    {
+      "line": 413,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"official_name\": \"Sagar Mahavidyalaya\","
+    },
+    {
+      "line": 414,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"tier\": \"external_district_sensor\","
+    },
+    {
+      "line": 415,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"locality\": \"Harinbari, Sagar Island, South 24 Parganas\","
+    },
+    {
+      "line": 416,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"latitude\": null,"
+    },
+    {
+      "line": 417,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"longitude\": null,"
+    },
+    {
+      "line": 418,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"pollutants\": [\"PM2.5\", \"PM10\"],"
+    },
+    {
+      "line": 419,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"status\": \"active\","
+    },
+    {
+      "line": 420,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"epistemic_status\": \"Verified fact\","
+    },
+    {
+      "line": 421,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"latest_evidence\": \"2026-12\","
+    },
+    {
+      "line": 422,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"include_in_baseline\": false,"
+    },
+    {
+      "line": 423,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"exclusion_reason\": \"Located across Hooghly estuary in South 24 Parganas; misgrouped by commercial aggregators\","
+    },
+    {
+      "line": 424,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "\"source_url\": \"https://aqicn.org/network/wbpcb.gov.in/\""
+    },
+    {
+      "line": 425,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "}"
+    },
+    {
+      "line": 426,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "]"
+    },
+    {
+      "line": 427,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "}"
+    },
+    {
+      "line": 430,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "### 2. Census of India 2011 Ward Population Anchor (`CSV` — Wards 1–26)"
+    },
+    {
+      "line": 432,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "*Source:* Census of India 2011 Town Directory / Haldia Municipality Ward Profile (`[https://www.haldiamunicipality.org/ward-profile](https://www.haldiamunicipality.org/ward-profile)` & `[https://www.census2011.co.in/data/town/801760-haldia-west-bengal.html](https://www.census2011.co.in/data/town/801760-haldia-west-bengal.html)`) `[Historical fact]`."
+    },
+    {
+      "line": 435,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "ward_no_2011,population_2011,households_2011,epistemic_status"
+    },
+    {
+      "line": 436,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "1,6308,1408,Historical fact"
+    },
+    {
+      "line": 437,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "2,9919,1954,Historical fact"
+    },
+    {
+      "line": 438,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "3,8095,1637,Historical fact"
+    },
+    {
+      "line": 439,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "4,10834,2476,Historical fact"
+    },
+    {
+      "line": 440,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "5,9253,1950,Historical fact"
+    },
+    {
+      "line": 441,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "6,6708,1266,Historical fact"
+    },
+    {
+      "line": 442,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "7,9095,1831,Historical fact"
+    },
+    {
+      "line": 443,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "8,5659,1384,Historical fact"
+    },
+    {
+      "line": 444,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "9,12315,2737,Historical fact"
+    },
+    {
+      "line": 445,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "10,8258,1710,Historical fact"
+    },
+    {
+      "line": 446,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "11,7310,1666,Historical fact"
+    },
+    {
+      "line": 447,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "12,6985,1563,Historical fact"
+    },
+    {
+      "line": 448,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "13,6143,1327,Historical fact"
+    },
+    {
+      "line": 449,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "14,8082,null,Historical fact"
+    },
+    {
+      "line": 450,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "15,7916,null,Historical fact"
+    },
+    {
+      "line": 451,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "16,6647,null,Historical fact"
+    },
+    {
+      "line": 452,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "17,4666,null,Historical fact"
+    },
+    {
+      "line": 453,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "18,7795,null,Historical fact"
+    },
+    {
+      "line": 454,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "19,7012,null,Historical fact"
+    },
+    {
+      "line": 455,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "20,6649,null,Historical fact"
+    },
+    {
+      "line": 456,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "21,6024,null,Historical fact"
+    },
+    {
+      "line": 457,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "22,7038,null,Historical fact"
+    },
+    {
+      "line": 458,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "23,6566,null,Historical fact"
+    },
+    {
+      "line": 459,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "24,9396,null,Historical fact"
+    },
+    {
+      "line": 460,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "25,8293,null,Historical fact"
+    },
+    {
+      "line": 461,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "26,7861,null,Historical fact"
+    },
+    {
+      "line": 464,
+      "section": "L. Machine-Readable Data Tables",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "---"
+    },
+    {
+      "line": 466,
+      "section": "M. Source Bibliography",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "## M. Source Bibliography"
+    },
+    {
+      "line": 468,
+      "section": "M. Source Bibliography",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "1. **Yadav, N. K., Mitra, S. S., Santra, A., & Samanta, A. K. (2023).** *Understanding Responses of Atmospheric Pollution and its Variability to Contradicting Nexus of Urbanization–Industrial Emission Control in Haldia, an Industrial City of West Bengal.* Journal of the Indian Society of Remote Sensing, 51(3), 625–646. DOI: `10.1007/s12524-022-01649-x`. Full text: `[https://pmc.ncbi.nlm.nih.gov/articles/PMC9825091/](https://pmc.ncbi.nlm.nih.gov/articles/PMC9825091/)`."
+    },
+    {
+      "line": 469,
+      "section": "M. Source Bibliography",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "2. **West Bengal Pollution Control Board (WBPCB).** *Air Quality Monitoring System Live Portal (`aqmsdata.wbpcb.gov.in`).* URL: `[https://aqmsdata.wbpcb.gov.in/](https://aqmsdata.wbpcb.gov.in/)`."
+    },
+    {
+      "line": 470,
+      "section": "M. Source Bibliography",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "3. **WBPCB Statewide Calibrated Sensor Network Study (2026).** *Highly similar urban and rural air quality in West Bengal, India as revealed by a statewide sensor network (309 sites, Jan 2022 – June 2026).* ChemRxiv Preprint. URL: `[https://chemrxiv.org/doi/pdf/10.26434/chemrxiv.15011030](https://chemrxiv.org/doi/pdf/10.26434/chemrxiv.15011030)`."
+    },
+    {
+      "line": 471,
+      "section": "M. Source Bibliography",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "4. **Central Pollution Control Board (CPCB) / NITI Aayog (2024).** *Analysis of Historical Ambient Air Quality Data along with Emission Inventory (CAAQMS Station List: Priyambada Housing Estate, Haldia – WBPCB).* URL: `[https://www.niti.gov.in/node/1508](https://www.niti.gov.in/node/1508)`."
+    },
+    {
+      "line": 472,
+      "section": "M. Source Bibliography",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "5. **Indian Oil Corporation Limited (IOCL) – Haldia Refinery (2026).** *Half-Yearly Environmental Clearance Compliance Report (October 2025 – March 2026), dated June 18, 2026.* URL: `[https://iocl.com/Talktous/PDF/ECCompliance18062026.pdf](https://iocl.com/Talktous/PDF/ECCompliance18062026.pdf)`."
+    },
+    {
+      "line": 473,
+      "section": "M. Source Bibliography",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "6. **Haldia Petrochemicals Limited (HPL) (2026).** *Half-Yearly Environmental Data Generation Report (October 1, 2025 – March 31, 2026).* URL: `[https://www.haldiapetrochemicals.com/storage/compliances/compliance-pdf-74.pdf](https://www.haldiapetrochemicals.com/storage/compliances/compliance-pdf-74.pdf)`."
+    },
+    {
+      "line": 474,
+      "section": "M. Source Bibliography",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "7. **Syama Prasad Mookerjee Port, Kolkata (SMPK) – Haldia Dock Complex (2026).** *Environmental Monitoring Report of Haldia Dock Complex: Post-Monsoon Season (October 2025 – December 2025), dated January 10, 2026.* URL: `[https://smportkolkata.shipping.gov.in/smpk/wp-content/uploads/2026/03/1.-Environmental-Monitoring-Report-of-Haldia-Dock-Complex-from-October-2025-to-November-2025.pdf](https://smportkolkata.shipping.gov.in/smpk/wp-content/uploads/2026/03/1.-Environmental-Monitoring-Report-of-Haldia-Dock-Complex-from-October-2025-to-November-2025.pdf)`."
+    },
+    {
+      "line": 475,
+      "section": "M. Source Bibliography",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "8. **Haldia Energy Limited (HEL) (2025).** *Environmental Clearance Compliance Report (October 2024 – March 2025).* URL: `[https://haldiaenergy.co.in/admin/post_img/1749209158EC%20Compliance%20Oct%202024%20to%20Mar%202025.pdf](https://haldiaenergy.co.in/admin/post_img/1749209158EC%20Compliance%20Oct%202024%20to%20Mar%202025.pdf)`."
+    },
+    {
+      "line": 476,
+      "section": "M. Source Bibliography",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "9. **Haldia Municipality.** *Official Ward Profile & Demographic Records.* URL: `[https://www.haldiamunicipality.org/ward-profile](https://www.haldiamunicipality.org/ward-profile)`."
+    },
+    {
+      "line": 477,
+      "section": "M. Source Bibliography",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "10. **Haldia Development Authority (HDA).** *Land Use and Development Control Plan (LUDCP) Portal.* URL: `[https://www.hda.gov.in/](https://www.hda.gov.in/)`."
+    },
+    {
+      "line": 478,
+      "section": "M. Source Bibliography",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "11. **Centre for Science and Environment (CSE) (2020).** *SFD Lite Report: Haldia, India (29 Wards, 109 sq. km).* URL: `[https://www.susana.org/downloads?documentID=53987](https://www.susana.org/downloads?documentID=53987)`."
+    },
+    {
+      "line": 479,
+      "section": "M. Source Bibliography",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "12. **WorldPop, University of Southampton.** *Constrained Individual Countries 2020 UN-Adjusted 100 m Population Grids (`IND_ppp_2020_UNadj_constrained`).* URL: `[https://hub.worldpop.org/](https://hub.worldpop.org/)`."
+    },
+    {
+      "line": 480,
+      "section": "M. Source Bibliography",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "13. **European Commission Joint Research Centre (JRC).** *Global Human Settlement Layer (`GHS-POP R2023A`).* URL: `[https://human-settlement.emergency.copernicus.eu/](https://human-settlement.emergency.copernicus.eu/)`."
+    },
+    {
+      "line": 481,
+      "section": "M. Source Bibliography",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "14. **European Space Agency (ESA).** *ESA WorldCover 10 m 2021 (`v200`).* URL: `[https://esa-worldcover.org/](https://esa-worldcover.org/)`."
+    },
+    {
+      "line": 482,
+      "section": "M. Source Bibliography",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "15. **Church, R., & ReVelle, C. (1974).** *The Maximal Covering Location Problem.* Papers in Regional Science, 32(1), 101–118."
+    },
+    {
+      "line": 483,
+      "section": "M. Source Bibliography",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "16. **Nemhauser, G. L., Wolsey, L. A., & Fisher, M. L. (1978).** *An analysis of approximations for maximizing submodular set functions—I.* Mathematical Programming, 14(1), 265–294."
+    },
+    {
+      "line": 485,
+      "section": "M. Source Bibliography",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "---"
+    },
+    {
+      "line": 487,
+      "section": "N. Implementation-Ready Recommendations for Codex",
+      "classification": "unverified",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "## N. Implementation-Ready Recommendations for Codex"
+    },
+    {
+      "line": 489,
+      "section": "N. Implementation-Ready Recommendations for Codex",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "1. **Enforce Two-Tier Baseline Evaluation in `src/planner/mclp.py`:** Configure AIRTRACE to run two explicit baseline scenarios by default: `baseline_regulatory` ($N = 1$: `Priyambada Housing Estate` CAAQMS only, capturing full multi-pollutant regulatory coverage) and `baseline_all_public` ($N = 5$: CAAQMS + 4 verified Haldia `dxaqms-*` particulate sensors, capturing $\\text{PM}_{2.5}/\\text{PM}_{10}$ sensor coverage) `[Proposed methodology]`."
+    },
+    {
+      "line": 490,
+      "section": "N. Implementation-Ready Recommendations for Codex",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "2. **Enforce Epistemic & Coordinate Provenance in `schemas/airtrace_network.schema.json`:** Keep `latitude` and `longitude` nullable or explicitly flagged with `coordinate_provenance` (`\"verified_official_api\"` vs. `\"pending_cpcb_lookup\"`), and reject any station record lacking `epistemic_status` or falling outside the `EPSG:32645` Haldia Municipality boundary (blocking external aggregator artifacts like `Sagar Mahavidyalaya` and `dxaqms-106`) `[Proposed methodology]`."
+    },
+    {
+      "line": 491,
+      "section": "N. Implementation-Ready Recommendations for Codex",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "3. **Add Exact MILP Benchmark Alongside Greedy Solver:** Implement a companion `solve_mclp_exact()` function using `scipy.optimize.milp` (HiGHS) in `src/planner/mclp.py` and assert in `tests/test_mclp.py` that `greedy_objective >= (1 - 1/e) * exact_objective` (typically $\\ge 0.98 \\times \\text{exact}$) `[Proposed methodology]`."
+    },
+    {
+      "line": 492,
+      "section": "N. Implementation-Ready Recommendations for Codex",
+      "classification": "assumption",
+      "reviewStatus": "See RESEARCH_REVIEW.md for checked exceptions",
+      "text": "4. **Automate Sensitivity & Holdout Reports in `scripts/validate_network.py`:** Generate machine-readable JSON artifacts comparing (a) $R \\in \\{1000, 1500, 2000, 2500, 3000\\}\\text{ m}$ Jaccard top-$k$ stability, (b) 500-trial Monte Carlo random baseline $z$-scores, and (c) Leave-One-Out station holdout recovery for `Priyambada Housing Estate` and `Durgachawk Police Station` `[Proposed methodology]`."
+    }
+  ],
+  "suppliedMachineReadableBlocks": {
+    "json": {
+      "metadata": {
+        "city": "Haldia",
+        "district": "Purba Medinipur",
+        "state": "West Bengal",
+        "country": "India",
+        "verification_date": "2026-12-24",
+        "coordinate_policy": "null indicates exact WGS84 coordinates not verified from primary plain-text source"
+      },
+      "stations": [
+        {
+          "station_id": "CPCB_WBPCB_CAAQMS_01",
+          "official_name": "Priyambada Housing Estate, Haldia - WBPCB",
+          "tier": "regulatory_caaqms",
+          "locality": "Priyambada Housing Estate, Khanjanchak/Durgachak, Haldia 721602",
+          "latitude": null,
+          "longitude": null,
+          "pollutants": [
+            "PM2.5",
+            "PM10",
+            "SO2",
+            "NO2",
+            "CO",
+            "O3",
+            "NH3"
+          ],
+          "status": "active",
+          "epistemic_status": "Verified fact",
+          "latest_evidence": "2026-12",
+          "include_in_baseline": true,
+          "source_url": "https://www.niti.gov.in/node/1508"
+        },
+        {
+          "station_id": "WBPCB_SENSOR_DXAQMS_115",
+          "official_name": "Haldia PCB Office",
+          "alt_id": "dxaqms-115",
+          "tier": "wbpcb_calibrated_sensor",
+          "locality": "WBPCB Regional Office, Haldia 721607",
+          "latitude": null,
+          "longitude": null,
+          "pollutants": [
+            "PM2.5",
+            "PM10"
+          ],
+          "status": "active",
+          "epistemic_status": "Verified fact",
+          "latest_evidence": "2026-12",
+          "include_in_baseline": true,
+          "source_url": "https://aqmsdata.wbpcb.gov.in/"
+        },
+        {
+          "station_id": "WBPCB_SENSOR_DXAQMS_111",
+          "official_name": "Durgachawk Police Station",
+          "alt_id": "dxaqms-111",
+          "tier": "wbpcb_calibrated_sensor",
+          "locality": "Durgachak New Colony, Durgachak, Haldia 721602",
+          "latitude": null,
+          "longitude": null,
+          "pollutants": [
+            "PM2.5",
+            "PM10"
+          ],
+          "status": "active",
+          "epistemic_status": "Verified fact",
+          "latest_evidence": "2026-12",
+          "include_in_baseline": true,
+          "source_url": "https://aqmsdata.wbpcb.gov.in/"
+        },
+        {
+          "station_id": "WBPCB_SENSOR_DXAQMS_112",
+          "official_name": "Haldia Police Station",
+          "alt_id": "dxaqms-112",
+          "tier": "wbpcb_calibrated_sensor",
+          "locality": "Haldia Dock Complex, Haldia 721606",
+          "latitude": null,
+          "longitude": null,
+          "pollutants": [
+            "PM2.5",
+            "PM10"
+          ],
+          "status": "active",
+          "epistemic_status": "Verified fact",
+          "latest_evidence": "2026-12",
+          "include_in_baseline": true,
+          "source_url": "https://aqmsdata.wbpcb.gov.in/"
+        },
+        {
+          "station_id": "WBPCB_SENSOR_DXAQMS_107",
+          "official_name": "Haldia Government College",
+          "alt_id": "dxaqms-107",
+          "tier": "wbpcb_calibrated_sensor",
+          "locality": "Khudiram Nagar, Haldia 721607",
+          "latitude": null,
+          "longitude": null,
+          "pollutants": [
+            "PM2.5",
+            "PM10"
+          ],
+          "status": "active",
+          "epistemic_status": "Verified fact",
+          "latest_evidence": "2026-12",
+          "include_in_baseline": true,
+          "source_url": "https://aqmsdata.wbpcb.gov.in/"
+        },
+        {
+          "station_id": "WBPCB_NAMP_SUPERMARKET",
+          "official_name": "Supermarket (Durgachak), Haldia",
+          "tier": "manual_namp",
+          "locality": "Durgachak, Haldia",
+          "latitude": null,
+          "longitude": null,
+          "pollutants": [
+            "PM10",
+            "SO2",
+            "NO2"
+          ],
+          "status": "unverified_current",
+          "epistemic_status": "Historical fact",
+          "latest_evidence": "2019",
+          "include_in_baseline": false,
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9825091/"
+        },
+        {
+          "station_id": "WBPCB_NAMP_WBIIDC",
+          "official_name": "WBIIDC Building, Haldia",
+          "tier": "manual_namp",
+          "locality": "WBIIDC Industrial Zone, Haldia",
+          "latitude": null,
+          "longitude": null,
+          "pollutants": [
+            "PM10",
+            "SO2",
+            "NO2"
+          ],
+          "status": "unverified_current",
+          "epistemic_status": "Historical fact",
+          "latest_evidence": "2019",
+          "include_in_baseline": false,
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9825091/"
+        },
+        {
+          "station_id": "WBPCB_NAMP_BHAWANIPUR",
+          "official_name": "Bhawanipur, Haldia",
+          "tier": "manual_namp",
+          "locality": "Bhawanipur Industrial Belt, Haldia",
+          "latitude": null,
+          "longitude": null,
+          "pollutants": [
+            "PM10",
+            "SO2",
+            "NO2"
+          ],
+          "status": "unverified_current",
+          "epistemic_status": "Historical fact",
+          "latest_evidence": "2019",
+          "include_in_baseline": false,
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9825091/"
+        },
+        {
+          "station_id": "WBPCB_NAMP_BHUNIA_RAICHAK",
+          "official_name": "Bhunia Raichak, Haldia",
+          "tier": "manual_namp",
+          "locality": "Bhunia Raichak / Debhog Industrial Belt, Haldia",
+          "latitude": null,
+          "longitude": null,
+          "pollutants": [
+            "PM10",
+            "SO2",
+            "NO2"
+          ],
+          "status": "unverified_current",
+          "epistemic_status": "Historical fact",
+          "latest_evidence": "2019",
+          "include_in_baseline": false,
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9825091/"
+        },
+        {
+          "station_id": "WBPCB_SENSOR_DXAQMS_106_EXCLUDED",
+          "official_name": "Paranchak Sikshaniketan (H.S.)",
+          "alt_id": "dxaqms-106",
+          "tier": "external_peri_urban_sensor",
+          "locality": "Sutahata Block, Purba Medinipur",
+          "latitude": null,
+          "longitude": null,
+          "pollutants": [
+            "PM2.5",
+            "PM10"
+          ],
+          "status": "active",
+          "epistemic_status": "Verified fact",
+          "latest_evidence": "2026-12",
+          "include_in_baseline": false,
+          "exclusion_reason": "Outside Haldia Municipality boundary (Sutahata block)",
+          "source_url": "https://aqmsdata.wbpcb.gov.in/"
+        },
+        {
+          "station_id": "WBPCB_SAGAR_MAHAVIDYALAYA_EXCLUDED",
+          "official_name": "Sagar Mahavidyalaya",
+          "tier": "external_district_sensor",
+          "locality": "Harinbari, Sagar Island, South 24 Parganas",
+          "latitude": null,
+          "longitude": null,
+          "pollutants": [
+            "PM2.5",
+            "PM10"
+          ],
+          "status": "active",
+          "epistemic_status": "Verified fact",
+          "latest_evidence": "2026-12",
+          "include_in_baseline": false,
+          "exclusion_reason": "Located across Hooghly estuary in South 24 Parganas; misgrouped by commercial aggregators",
+          "source_url": "https://aqicn.org/network/wbpcb.gov.in/"
+        }
+      ]
+    },
+    "csv": [
+      {
+        "ward_no_2011": "1",
+        "population_2011": "6308",
+        "households_2011": "1408",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "2",
+        "population_2011": "9919",
+        "households_2011": "1954",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "3",
+        "population_2011": "8095",
+        "households_2011": "1637",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "4",
+        "population_2011": "10834",
+        "households_2011": "2476",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "5",
+        "population_2011": "9253",
+        "households_2011": "1950",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "6",
+        "population_2011": "6708",
+        "households_2011": "1266",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "7",
+        "population_2011": "9095",
+        "households_2011": "1831",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "8",
+        "population_2011": "5659",
+        "households_2011": "1384",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "9",
+        "population_2011": "12315",
+        "households_2011": "2737",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "10",
+        "population_2011": "8258",
+        "households_2011": "1710",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "11",
+        "population_2011": "7310",
+        "households_2011": "1666",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "12",
+        "population_2011": "6985",
+        "households_2011": "1563",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "13",
+        "population_2011": "6143",
+        "households_2011": "1327",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "14",
+        "population_2011": "8082",
+        "households_2011": "null",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "15",
+        "population_2011": "7916",
+        "households_2011": "null",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "16",
+        "population_2011": "6647",
+        "households_2011": "null",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "17",
+        "population_2011": "4666",
+        "households_2011": "null",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "18",
+        "population_2011": "7795",
+        "households_2011": "null",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "19",
+        "population_2011": "7012",
+        "households_2011": "null",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "20",
+        "population_2011": "6649",
+        "households_2011": "null",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "21",
+        "population_2011": "6024",
+        "households_2011": "null",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "22",
+        "population_2011": "7038",
+        "households_2011": "null",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "23",
+        "population_2011": "6566",
+        "households_2011": "null",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "24",
+        "population_2011": "9396",
+        "households_2011": "null",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "25",
+        "population_2011": "8293",
+        "households_2011": "null",
+        "epistemic_status": "Historical fact"
+      },
+      {
+        "ward_no_2011": "26",
+        "population_2011": "7861",
+        "households_2011": "null",
+        "epistemic_status": "Historical fact"
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "version": "spatial-sources-v1",
+  "sources": [
+    {
+      "id": "wbpcb-haldia-2025",
+      "url": "https://www.wbpcb.gov.in/files/We-07-2025-07-48-23SA_EI_CC_Haldia_WBPCB_2025.pdf",
+      "publisher": "WBPCB / CSIR-NEERI",
+      "period": "March 2025 report; 2022–23 seasonal sampling",
+      "sections": ["3.2 / Table 3.1, p. 17", "Table 4.1, pp. 23–24", "Fig. 4.1 and section 4.2, p. 25"],
+      "sha256": "537c0f0ce2026a32505fc2451b8b2fd383827bb70f01c6a44083345afd4a0421",
+      "verification": "Primary PDF downloaded and tables and map inspected",
+      "license": "No blanket reuse license verified; only factual station fields transcribed",
+      "limitations": "No current operating evidence or survey accuracy established"
+    },
+    {
+      "id": "niti-2024",
+      "url": "https://www.niti.gov.in/node/1508",
+      "publisher": "NITI Aayog / CSIR-NEERI",
+      "period": "December 2024",
+      "sections": ["Annexure B1, B1-9"],
+      "verification": "Primary published name listing inspected",
+      "license": "Public report; reuse terms not independently verified",
+      "limitations": "Name listing does not verify present operation or coordinates"
+    },
+    {
+      "id": "yadav-2023",
+      "url": "https://doi.org/10.1007/s12524-022-01649-x",
+      "fullTextUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9825091/fullTextXML",
+      "publisher": "Journal of the Indian Society of Remote Sensing",
+      "period": "2011, 2015 and 2019 historical observations",
+      "sections": ["Study Area", "Data Acquisition", "Fig. 1"],
+      "verification": "Primary article XML inspected",
+      "license": "See article rights statement; no text or figures redistributed",
+      "limitations": "Historical study; handheld sites are not permanent stations"
+    },
+    {
+      "id": "worldpop-india-2020-1km-unadj",
+      "url": "https://hub.worldpop.org/geodata/summary?id=36811",
+      "publisher": "WorldPop, University of Southampton and partners",
+      "period": "2020",
+      "file": "ind_ppp_2020_1km_Aggregated_UNadj.tif",
+      "sha256": "27d08e3eabf59f63a2147901c25c046d584c3295f9ceb4c4cf08a902a5bec911",
+      "units": "Modelled people per pixel",
+      "crs": "EPSG:4326",
+      "resolution": "30 arc seconds",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "verification": "Primary metadata and downloaded raster inspected",
+      "limitations": "Country-adjusted model, not enumeration; not constrained 100 m data"
+    },
+    {
+      "id": "amrut-wb-ulb",
+      "url": "https://yashveeeeeeer.github.io/india-geodata/datasets/urban-wards/",
+      "publisher": "India Geodata distribution of AMRUT ULB boundaries",
+      "file": "WB_AMRUT_ULBs.geojsonl",
+      "sha256": "fb4b095e7d517ef3eb7535ee0d44692b5c363e15060d88441228969c1e2e458e",
+      "feature": "ULB_Code 250234 / MUN_ID 250234_0000001",
+      "period": "Source reference date unverified",
+      "crs": "EPSG:4326",
+      "license": "Catalog lists CC0; original file terms require confirmation before public redistribution",
+      "verification": "Downloaded distribution inspected; not authoritative current legal boundary",
+      "limitations": "Alternative study domain; no ward crosswalk or legal membership proof"
+    }
+  ]
+}

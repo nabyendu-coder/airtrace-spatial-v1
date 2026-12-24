@@ -1,0 +1,13 @@
+# Optimization verification
+
+Let U be the accepted demand records, w_i their nonnegative illustrative weights, d spherical distance in metres and r the assumed planning radius. Covered(S) = {i in U : min over s in S d(i,s) <= r}. An empty network covers nothing. Coverage is the union of IDs. Point fraction P = |Covered|/|U|. Weighted fraction W = sum of weights in Covered / sum of weights in U. L is the fraction of distinct available land labels represented. No area fraction is calculated.
+
+The default objective is 0.5 P + 0.5 W. Other weights are nonnegative and normalized over available indicators. Missing population or land labels make that indicator unavailable for the whole demand set. A requested missing indicator is reported and the remaining weights are renormalized. No usable objective makes a plan infeasible. These weights are planning assumptions.
+
+Marginal gain is F(S union {c}) minus F(S). Greedy selects the largest remaining gain, breaking ties by ID, then recalculates. Locks are selected first, exclusions and reserved coordinates are rejected, duplicate IDs rejected, and the budget is an upper bound. Greedy stops at negligible gain. Static scores use capped distance/6000 and ordinal indicator values divided by 10, with available weights normalized. Default static weights are 35/25/20/20 for distance, population, activity and sensitivity. Distance-only orders by distance from the original network. Random uses a seeded Fisher–Yates shuffle driven by a 32-bit linear congruential generator. This is a reproducible baseline, not uniform cryptographic randomness.
+
+The independent reference uses spherical unit vectors and atan2 with Earth radius 6,371,008.8 m. Production uses haversine with the same radius. Floating-point values at the radius boundary may differ by tiny rounding errors. Enumeration examines all feasible subsets of size at most budget, including locks, and applies a 10,000-combination default cap. The UI cap is 5,000. The gap is 100 (C* − Cg) / C*, undefined when C* is zero. Exactness applies only to the specified finite model and objective, within floating-point tolerance.
+
+With n candidates, m demand points and k selections, the current straightforward implementation repeatedly recomputes distances, taking approximately O(k n m (s+k)) for s baseline stations, plus sorting. Exhaustive search visits sum of binomial(n,j) subsets for j <= k without locks. The browser cap prevents unbounded enumeration.
+
+Tests use an independent distance and coverage reference, manual overlaps, synthetic clustered candidates, constraints, and all 64 subsets of the six-point prototype. Run node --test tests/*.test.cjs. Results are finite-model checks, not field validation.

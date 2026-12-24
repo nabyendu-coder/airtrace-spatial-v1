@@ -1,0 +1,110 @@
+{
+  "dataset": "wbpcb2025-selected-v1",
+  "budget": 3,
+  "method": "spherical cosine law and exhaustive subsets of size 0–3",
+  "note": "Internal arithmetic check on unverified points only. Enumeration is feasible only for this small scenario.",
+  "rows": [
+    {
+      "radius": 1000,
+      "strategy": "geographic",
+      "greedy": 0.5,
+      "enumeratedBest": 0.5,
+      "gap": 0,
+      "selected": [
+        "balughata",
+        "debhog",
+        "hatiberia"
+      ]
+    },
+    {
+      "radius": 1000,
+      "strategy": "balanced",
+      "greedy": 0.5461215932914046,
+      "enumeratedBest": 0.5461215932914046,
+      "gap": 0,
+      "selected": [
+        "ranichak",
+        "township",
+        "debhog"
+      ]
+    },
+    {
+      "radius": 1000,
+      "strategy": "population",
+      "greedy": 0.5691823899371069,
+      "enumeratedBest": 0.5691823899371069,
+      "gap": 0,
+      "selected": [
+        "ranichak",
+        "township",
+        "debhog"
+      ]
+    },
+    {
+      "radius": 2000,
+      "strategy": "geographic",
+      "greedy": 1,
+      "enumeratedBest": 1,
+      "gap": 0,
+      "selected": [
+        "balughata",
+        "debhog",
+        "joynagar"
+      ]
+    },
+    {
+      "radius": 2000,
+      "strategy": "balanced",
+      "greedy": 1,
+      "enumeratedBest": 1,
+      "gap": 0,
+      "selected": [
+        "balughata",
+        "debhog",
+        "joynagar"
+      ]
+    },
+    {
+      "radius": 2000,
+      "strategy": "population",
+      "greedy": 1,
+      "enumeratedBest": 1,
+      "gap": 0,
+      "selected": [
+        "balughata",
+        "debhog",
+        "joynagar"
+      ]
+    },
+    {
+      "radius": 3000,
+      "strategy": "geographic",
+      "greedy": 1,
+      "enumeratedBest": 1,
+      "gap": 0,
+      "selected": [
+        "joynagar"
+      ]
+    },
+    {
+      "radius": 3000,
+      "strategy": "balanced",
+      "greedy": 1,
+      "enumeratedBest": 1,
+      "gap": 0,
+      "selected": [
+        "joynagar"
+      ]
+    },
+    {
+      "radius": 3000,
+      "strategy": "population",
+      "greedy": 1,
+      "enumeratedBest": 1,
+      "gap": 0,
+      "selected": [
+        "joynagar"
+      ]
+    }
+  ]
+}

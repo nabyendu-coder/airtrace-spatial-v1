@@ -1,0 +1,128 @@
+{
+  "strict": {
+    "stationIds": [],
+    "status": "unavailable",
+    "tier": "Regulatory continuous",
+    "note": "Priyambada name documented; no verified coordinates.",
+    "pollutantScope": "Not verified",
+    "sourceVintage": "2024 name listing",
+    "coordinateConfidence": "No coordinates",
+    "operationalConfidence": "Unknown",
+    "boundaryStatus": "Unresolved",
+    "excludedOrUnresolved": [
+      "priyambada"
+    ],
+    "includedCount": 0
+  },
+  "expanded": {
+    "stationIds": [],
+    "status": "unavailable",
+    "tier": "Particulate sensor leads",
+    "note": "Sensor ID crosswalk and exact coordinates unverified.",
+    "pollutantScope": "PM scope unverified",
+    "sourceVintage": "User-supplied leads",
+    "coordinateConfidence": "No verified coordinates",
+    "operationalConfidence": "Unknown",
+    "boundaryStatus": "Unresolved",
+    "excludedOrUnresolved": [
+      "dxaqms115",
+      "dxaqms111",
+      "dxaqms112",
+      "dxaqms107"
+    ],
+    "includedCount": 0
+  },
+  "provisional": {
+    "stationIds": [
+      "wbpcb25_wbpcb",
+      "wbpcb25_college",
+      "wbpcb25_police"
+    ],
+    "status": "provisional",
+    "tier": "Mixed report-listed instruments",
+    "note": "Table 3.1 locations; instruments differ and operation is unknown.",
+    "pollutantScope": "Capabilities not independently verified",
+    "sourceVintage": "2025 report",
+    "coordinateConfidence": "Report coordinates, not surveyed",
+    "operationalConfidence": "Unknown",
+    "boundaryStatus": "Alternative polygon only",
+    "excludedOrUnresolved": [
+      "wbpcb25_paranchak",
+      "priyambada"
+    ],
+    "includedCount": 3
+  },
+  "uncertainty": {
+    "stationIds": [
+      "wbpcb25_wbpcb",
+      "wbpcb25_college",
+      "wbpcb25_police",
+      "wbpcb25_paranchak"
+    ],
+    "status": "uncertainty-only",
+    "tier": "Mixed report-listed instruments",
+    "note": "Paranchak report coordinate is inside alternative polygon; legal membership unresolved.",
+    "pollutantScope": "Capabilities not independently verified",
+    "sourceVintage": "2025 report",
+    "coordinateConfidence": "Report coordinates, not surveyed",
+    "operationalConfidence": "Unknown",
+    "boundaryStatus": "Paranchak legal membership unresolved",
+    "excludedOrUnresolved": [],
+    "includedCount": 4
+  },
+  "historical": {
+    "stationIds": [
+      "study23_chakdwipa",
+      "study23_riverside",
+      "study23_hospital",
+      "study23_aegis",
+      "study23_global"
+    ],
+    "status": "historical",
+    "tier": "Temporary study",
+    "note": "Seasonal study locations, rounded coordinates; not permanent.",
+    "pollutantScope": "Campaign sampling",
+    "sourceVintage": "2022–23 study",
+    "coordinateConfidence": "Rounded to 0.01 degrees",
+    "operationalConfidence": "Historical",
+    "boundaryStatus": "Alternative polygon only",
+    "excludedOrUnresolved": [],
+    "includedCount": 5
+  },
+  "legacy": {
+    "stationIds": [
+      "wbpcb25_supermarket",
+      "wbpcb25_wbpcb",
+      "wbpcb25_college",
+      "wbpcb25_police"
+    ],
+    "status": "reproducibility-only",
+    "tier": "Mixed manual and report-listed",
+    "note": "Mixed manual and report-listed legacy baseline.",
+    "pollutantScope": "Capabilities not independently verified",
+    "sourceVintage": "2025 report",
+    "coordinateConfidence": "Report coordinates, not surveyed",
+    "operationalConfidence": "Unknown",
+    "boundaryStatus": "Alternative polygon only",
+    "excludedOrUnresolved": [],
+    "includedCount": 4
+  },
+  "previous": {
+    "stationIds": [
+      "wbpcb25_supermarket",
+      "wbpcb25_wbpcb",
+      "wbpcb25_college",
+      "wbpcb25_police"
+    ],
+    "status": "reproducibility-only",
+    "tier": "mixed",
+    "note": "Mixed manual and report-listed legacy baseline.",
+    "aliasFor": "legacy"
+  },
+  "official": {
+    "stationIds": [],
+    "status": "unavailable",
+    "tier": "regulatory-continuous",
+    "note": "No dated official operational evidence and coordinates verified for a geographic baseline."
+  }
+}

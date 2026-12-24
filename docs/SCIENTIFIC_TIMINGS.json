@@ -1,0 +1,11 @@
+{
+  "note": "Single run milliseconds; machine dependent",
+  "node": "v26.13.0",
+  "timings": {
+    "distance": 0.31759999999997035,
+    "static": 0.18250000000000455,
+    "greedy": 0.18840000000000146,
+    "exact": 0.191599999999994,
+    "random100": 18.765499999999975
+  }
+}

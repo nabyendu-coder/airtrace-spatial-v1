@@ -1,0 +1,132 @@
+{
+  "id": "wbpcb-table-2-1-2022",
+  "version": "1",
+  "sourceUrl": "https://www.wbpcb.gov.in/files/We-07-2025-07-48-23SA_EI_CC_Haldia_WBPCB_2025.pdf",
+  "publisher": "CSIR-NEERI / WBPCB, reporting Haldia Municipality estimates",
+  "sourceLocation": "Table 2.1, printed pages 10\u201311",
+  "referencePeriod": "2022",
+  "units": "persons",
+  "spatialResolution": "report ward labels, no polygons",
+  "license": "Not established",
+  "verification": "Primary report transcription, estimates not independently verified",
+  "use": "Reference only. No spatial join or planner weight uses these values.",
+  "reportedTotal": 264088,
+  "wards": [
+    {
+      "wardLabel": 1,
+      "estimatedPopulation": 8295
+    },
+    {
+      "wardLabel": 2,
+      "estimatedPopulation": 13043
+    },
+    {
+      "wardLabel": 3,
+      "estimatedPopulation": 10645
+    },
+    {
+      "wardLabel": 4,
+      "estimatedPopulation": 9468
+    },
+    {
+      "wardLabel": 5,
+      "estimatedPopulation": 8093
+    },
+    {
+      "wardLabel": 6,
+      "estimatedPopulation": 12168
+    },
+    {
+      "wardLabel": 7,
+      "estimatedPopulation": 8821
+    },
+    {
+      "wardLabel": 8,
+      "estimatedPopulation": 8646
+    },
+    {
+      "wardLabel": 9,
+      "estimatedPopulation": 7442
+    },
+    {
+      "wardLabel": 10,
+      "estimatedPopulation": 9528
+    },
+    {
+      "wardLabel": 11,
+      "estimatedPopulation": 8688
+    },
+    {
+      "wardLabel": 12,
+      "estimatedPopulation": 7506
+    },
+    {
+      "wardLabel": 13,
+      "estimatedPopulation": 9613
+    },
+    {
+      "wardLabel": 14,
+      "estimatedPopulation": 10516
+    },
+    {
+      "wardLabel": 15,
+      "estimatedPopulation": 8078
+    },
+    {
+      "wardLabel": 16,
+      "estimatedPopulation": 10628
+    },
+    {
+      "wardLabel": 17,
+      "estimatedPopulation": 10410
+    },
+    {
+      "wardLabel": 18,
+      "estimatedPopulation": 8741
+    },
+    {
+      "wardLabel": 19,
+      "estimatedPopulation": 9221
+    },
+    {
+      "wardLabel": 20,
+      "estimatedPopulation": 6136
+    },
+    {
+      "wardLabel": 21,
+      "estimatedPopulation": 6830
+    },
+    {
+      "wardLabel": 22,
+      "estimatedPopulation": 10905
+    },
+    {
+      "wardLabel": 23,
+      "estimatedPopulation": 8054
+    },
+    {
+      "wardLabel": 24,
+      "estimatedPopulation": 7722
+    },
+    {
+      "wardLabel": 25,
+      "estimatedPopulation": 8743
+    },
+    {
+      "wardLabel": 26,
+      "estimatedPopulation": 7922
+    },
+    {
+      "wardLabel": 27,
+      "estimatedPopulation": 9255
+    },
+    {
+      "wardLabel": 28,
+      "estimatedPopulation": 8634
+    },
+    {
+      "wardLabel": 29,
+      "estimatedPopulation": 10337
+    }
+  ]
+}

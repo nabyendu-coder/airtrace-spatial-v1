@@ -1,0 +1,60 @@
+{
+  "crs": "EPSG:32645",
+  "radiusMetres": 2000,
+  "bufferQuadrantSegments": 64,
+  "note": "Projected planar sensitivity; fractional area assumes uniform within-cell weight. Main model uses spherical distances.",
+  "results": {
+    "baseline": {
+      "representative": {
+        "units": 30,
+        "weight": 47373.77318005412,
+        "unitFraction": 0.20408163265306123,
+        "weightFraction": 0.3115690199448996
+      },
+      "any_intersection": {
+        "units": 42,
+        "weight": 61274.69672587256,
+        "unitFraction": 0.2857142857142857,
+        "weightFraction": 0.40299296266186185
+      },
+      "full_containment": {
+        "units": 13,
+        "weight": 23094.21827017694,
+        "unitFraction": 0.08843537414965986,
+        "weightFraction": 0.1518866340978332
+      },
+      "fractional_area": {
+        "units": 30.055325085742048,
+        "weight": 46648.70779064821,
+        "unitFraction": 0.20445799378055815,
+        "weightFraction": 0.3068003917017036
+      }
+    },
+    "proposed": {
+      "representative": {
+        "units": 70,
+        "weight": 114794.85065624848,
+        "unitFraction": 0.47619047619047616,
+        "weightFraction": 0.7549856537234257
+      },
+      "any_intersection": {
+        "units": 84,
+        "weight": 129711.16940172878,
+        "unitFraction": 0.5714285714285714,
+        "weightFraction": 0.8530876730633538
+      },
+      "full_containment": {
+        "units": 28,
+        "weight": 47525.137212311754,
+        "unitFraction": 0.19047619047619047,
+        "weightFraction": 0.31256451470961205
+      },
+      "fractional_area": {
+        "units": 66.6248097273714,
+        "weight": 110282.71353498405,
+        "unitFraction": 0.4532299981453837,
+        "weightFraction": 0.7253101171055981
+      }
+    }
+  }
+}
